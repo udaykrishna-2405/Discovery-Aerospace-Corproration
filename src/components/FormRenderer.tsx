@@ -26,6 +26,7 @@ export function FormRenderer({ formId, options, siteKey, hidden = {}, links = {}
   const [toggles, setToggles] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [attempt, setAttempt] = useState(0);
   const [message, setMessage] = useState("");
   const [sentRef, setSentRef] = useState<string | null>(null);
   const last = step === def.steps.length - 1;
@@ -85,6 +86,7 @@ export function FormRenderer({ formId, options, siteKey, hidden = {}, links = {}
       setMessage("Could not send. Check your connection and try again.");
     }
     setStatus("error");
+    setAttempt((n) => n + 1); // the server used up the spam-check token: get a fresh one
   }
 
   if (sentRef) {
@@ -144,7 +146,7 @@ export function FormRenderer({ formId, options, siteKey, hidden = {}, links = {}
         </label>
       </div>
 
-      {last ? <Turnstile siteKey={siteKey} /> : null}
+      {last ? <Turnstile key={attempt} siteKey={siteKey} /> : null}
 
       {message ? (
         <p id={`${uid}-msg`} role="alert" className="mt-8 font-semibold text-crimson">

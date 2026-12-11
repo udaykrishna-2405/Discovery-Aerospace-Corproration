@@ -76,6 +76,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ for
   } catch {
     // Never log submitted values: only which form failed.
     console.error(`form store failed: ${def.id}`);
+    // Don't keep personal files with no row pointing at them.
+    await env.UPLOADS.delete(checked.map((c) => c.key)).catch(() => {});
     return fail(500, "Something went wrong. Please try again, or email info@discoveryaerospace.aero.");
   }
 
