@@ -68,16 +68,10 @@
 }
 
 /* Reusable classes (Tailwind v4 utilities, so they can be combined with @apply). */
-/* Glossy nebula red for the header: bright core, rose and violet wisps, and a soft fade into the page. */
+/* The site's one red treatment (as in the "Start a project" band): deep red that fades to black.
+   Used on the header, where the red sits behind the menu and melts into the page below. */
 @utility nebula {
-  background:
-    linear-gradient(to bottom, rgb(255 255 255 / 0.16), transparent 22%),
-    radial-gradient(45% 110% at 20% 10%, rgb(175 80 115 / 0.6), transparent 70%),
-    radial-gradient(55% 130% at 70% 0%, rgb(189 11 50 / 0.95), transparent 75%),
-    radial-gradient(35% 80% at 96% 70%, rgb(70 58 100 / 0.55), transparent 70%),
-    radial-gradient(30% 60% at 45% 85%, rgb(149 12 42 / 0.6), transparent 70%),
-    linear-gradient(to bottom, #bd0b32 0%, #950c2a 40%, #541425 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  background: linear-gradient(to bottom, var(--color-nebula-deep) 0%, #7a0e1e 38%, rgb(15 14 22 / 0.75) 72%, transparent 100%);
 }
 @utility gutter {
   @apply px-6 sm:px-12 lg:pr-36 lg:pl-24;
