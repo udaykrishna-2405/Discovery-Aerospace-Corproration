@@ -2,7 +2,7 @@ import Link from "next/link";
 import { StarField } from "./StarField";
 import { slug } from "@/lib/slug";
 import { CONNECT } from "@/content/connect";
-import { PLANE, ROCKET } from "@/lib/craft";
+import { FLAME, PLANE, ROCKET } from "@/lib/craft";
 import type { Card, Hero as HeroContent, Panel, Teaser } from "@/content/defaults";
 
 // Built-in photos are pre-sized WebP files (/images/name-960.webp ...); Sanity photos are resized by its CDN.
@@ -191,30 +191,43 @@ export function About({ about }: { about: { headline: string; text: string; fact
 }
 
 /**
- * "Across Aviation" with a plane crossing above it, flipping slowly to "Space Systems" with a rocket, on a loop.
- * Pure CSS; with motion turned off it reads "Across Aviation and Space Systems".
+ * "Across Aviation / Space Systems": a level plane, then a level rocket, flies through the middle of the word
+ * and the word changes behind it as it passes. Pure CSS, one 8s loop.
+ * With motion turned off it reads "Across Aviation and Space Systems".
  */
 function SectorFlip() {
-  const sectors = [
-    { word: "Aviation", path: PLANE, craft: "rotate-90 text-nebula", delay: "" },
-    { word: "Space Systems", path: ROCKET, craft: "rotate-45 text-white", delay: "[animation-delay:6s]" },
-  ];
   return (
-    <p className="font-display mt-8 flex flex-wrap items-baseline gap-x-4 text-[clamp(1.25rem,2.4vw,2rem)] font-semibold tracking-[0.06em] uppercase">
+    <p className="font-display mt-8 flex flex-wrap items-baseline gap-x-4 text-[clamp(1.25rem,2.4vw,2rem)] font-bold tracking-[0.06em] uppercase">
       <span className="text-muted">Across</span>
       <span className="sr-only">Aviation and Space Systems</span>
       <span className="text-white motion-safe:hidden">Aviation and Space Systems</span>
-      <span aria-hidden="true" className="relative inline-grid pt-10 [perspective:700px] motion-reduce:hidden">
-        {sectors.map((s) => (
-          <span key={s.word} className={`relative [grid-area:1/1] animate-flip text-white opacity-0 ${s.delay}`}>
-            {s.word}
-            <svg viewBox="0 0 24 24" className={`absolute -top-10 left-0 h-7 w-7 animate-fly opacity-0 ${s.delay}`}>
-              <path fill="currentColor" fillRule="evenodd" d={s.path} className={`origin-center [transform-box:fill-box] ${s.craft}`} />
-            </svg>
-          </span>
-        ))}
+      <span aria-hidden="true" className="relative inline-grid motion-reduce:hidden">
+        <span className="[grid-area:1/1] animate-word-aviation text-signal">Aviation</span>
+        <span className="[grid-area:1/1] animate-word-space text-white">Space Systems</span>
+        <Craft path={PLANE} className="animate-cross-plane text-signal" trail="bg-linear-to-r from-transparent to-white/70" double />
+        <Craft path={ROCKET} flame className="animate-cross-rocket text-white" trail="bg-linear-to-r from-transparent via-silver/30 to-silver/80" />
       </span>
     </p>
+  );
+}
+
+/** A craft pointing right, centred on the wipe edge, with its exhaust trailing to the left. */
+function Craft({ path, className, trail, double, flame }: { path: string; className: string; trail: string; double?: boolean; flame?: boolean }) {
+  return (
+    <span className={`absolute top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 opacity-0 ${className}`}>
+      {double ? (
+        <>
+          <span className={`absolute top-[38%] right-1/2 h-px w-24 ${trail}`} />
+          <span className={`absolute top-[62%] right-1/2 h-px w-24 ${trail}`} />
+        </>
+      ) : (
+        <span className={`absolute top-1/2 right-1/2 h-2 w-28 -translate-y-1/2 rounded-full blur-[2px] ${trail}`} />
+      )}
+      <svg viewBox="0 0 24 24" className="relative h-full w-full rotate-90">
+        <path fill="currentColor" fillRule="evenodd" d={path} />
+        {flame ? <path d={FLAME} className="fill-nebula" /> : null}
+      </svg>
+    </span>
   );
 }
 
