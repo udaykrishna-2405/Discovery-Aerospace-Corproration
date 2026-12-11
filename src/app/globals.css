@@ -20,6 +20,9 @@
   --color-muted: #a6a9b2; /* secondary text, 8:1 on black */
   --color-alert: #ff8a95; /* errors and required marks, readable on black */
   --animate-drift: drift 24s ease-out both;
+  /* Company section: the sector word flips every 6s; its craft crosses above it while it shows. */
+  --animate-flip: flip 12s ease-in-out infinite;
+  --animate-fly: fly 12s ease-in-out infinite;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-montserrat), system-ui, sans-serif;
@@ -103,6 +106,16 @@
 }
 
 /* Slow push-in on banner photos (turned off by the reduced-motion rule above). */
+@keyframes flip {
+  0% { opacity: 0; transform: rotateX(90deg); }
+  6%, 44% { opacity: 1; transform: none; }
+  50%, 100% { opacity: 0; transform: rotateX(-90deg); }
+}
+@keyframes fly {
+  0% { opacity: 0; transform: translateX(-2rem); }
+  8%, 40% { opacity: 1; }
+  48%, 100% { opacity: 0; transform: translateX(calc(100% + 18rem)); }
+}
 @keyframes drift {
   from {
     transform: scale(1.12);

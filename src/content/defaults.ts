@@ -40,7 +40,7 @@ export const defaults = {
     ] as Teaser[],
     // Facts only from the brief: the mission paragraph, registration and registered office.
     about: {
-      headline: "About us",
+      headline: "Discovery Aerospace Corporation",
       text: MISSION.company,
       facts: ["UK-based, registered in England and Wales", "Company No. 17607099", "Registered office in London"],
     },

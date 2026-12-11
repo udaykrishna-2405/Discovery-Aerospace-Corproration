@@ -2,6 +2,7 @@ import Link from "next/link";
 import { StarField } from "./StarField";
 import { slug } from "@/lib/slug";
 import { CONNECT } from "@/content/connect";
+import { PLANE, ROCKET } from "@/lib/craft";
 import type { Card, Hero as HeroContent, Panel, Teaser } from "@/content/defaults";
 
 // Built-in photos are pre-sized WebP files (/images/name-960.webp ...); Sanity photos are resized by its CDN.
@@ -175,7 +176,8 @@ export function TeaserBlock({ teaser, href, id, vehicle }: { teaser: Teaser; hre
 export function About({ about }: { about: { headline: string; text: string; facts: string[] } }) {
   return (
     <section aria-labelledby="about" data-vehicle="plane" className="gutter py-28 sm:py-40">
-      <Headline id="about">{about.headline}</Headline>
+      <Headline id="about" size="text-[clamp(2rem,4vw,3.75rem)]">{about.headline}</Headline>
+      <SectorFlip />
       <p className="mt-8 max-w-[60ch] text-xl leading-relaxed text-silver-light">{about.text}</p>
       <ul className="mt-14 grid max-w-5xl border-t border-white/10 sm:grid-cols-3 sm:divide-x sm:divide-white/10">
         {about.facts.map((f) => (
@@ -185,6 +187,34 @@ export function About({ about }: { about: { headline: string; text: string; fact
         ))}
       </ul>
     </section>
+  );
+}
+
+/**
+ * "Across Aviation" with a plane crossing above it, flipping slowly to "Space Systems" with a rocket, on a loop.
+ * Pure CSS; with motion turned off it reads "Across Aviation and Space Systems".
+ */
+function SectorFlip() {
+  const sectors = [
+    { word: "Aviation", path: PLANE, craft: "rotate-90 text-nebula", delay: "" },
+    { word: "Space Systems", path: ROCKET, craft: "rotate-45 text-white", delay: "[animation-delay:6s]" },
+  ];
+  return (
+    <p className="font-display mt-8 flex flex-wrap items-baseline gap-x-4 text-[clamp(1.25rem,2.4vw,2rem)] font-semibold tracking-[0.06em] uppercase">
+      <span className="text-muted">Across</span>
+      <span className="sr-only">Aviation and Space Systems</span>
+      <span className="text-white motion-safe:hidden">Aviation and Space Systems</span>
+      <span aria-hidden="true" className="relative inline-grid pt-10 [perspective:700px] motion-reduce:hidden">
+        {sectors.map((s) => (
+          <span key={s.word} className={`relative [grid-area:1/1] animate-flip text-white opacity-0 ${s.delay}`}>
+            {s.word}
+            <svg viewBox="0 0 24 24" className={`absolute -top-10 left-0 h-7 w-7 animate-fly opacity-0 ${s.delay}`}>
+              <path fill="currentColor" fillRule="evenodd" d={s.path} className={`origin-center [transform-box:fill-box] ${s.craft}`} />
+            </svg>
+          </span>
+        ))}
+      </span>
+    </p>
   );
 }
 
