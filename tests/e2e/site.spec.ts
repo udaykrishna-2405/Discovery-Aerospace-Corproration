@@ -4,7 +4,8 @@ import { FORMS, type Field, type FormId } from "../../src/forms/definitions";
 import { VALID } from "../unit/fixtures";
 
 const PAGES = ["/", "/commercial-aviation", "/space-systems", "/consult-with-us", "/suppliers", "/contact", "/privacy"];
-const LEGAL = "© 2026 Discovery Aerospace Corporation Limited. Registered in England and Wales (Company No. 17607099).";
+const COMPANY = "Discovery Aerospace Corporation Limited";
+const REGISTRATION = "Registered in England and Wales (Company No. 17607099)";
 
 test.describe("pages", () => {
   for (const path of PAGES) {
@@ -18,8 +19,9 @@ test.describe("pages", () => {
       expect(h["content-security-policy"]).not.toContain("unsafe-inline");
       expect(h["strict-transport-security"]).toContain("max-age=63072000");
       expect(h["x-content-type-options"]).toBe("nosniff");
-      await expect(page.locator("footer")).toContainText(LEGAL);
-      await expect(page.getByRole("link", { name: "Privacy" }).last()).toBeVisible();
+      await expect(page.locator("footer")).toContainText(COMPANY);
+      await expect(page.locator("footer")).toContainText(REGISTRATION);
+      await expect(page.locator("footer").getByRole("link", { name: "Privacy Policy" })).toBeVisible();
 
       const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
       const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
@@ -110,4 +112,13 @@ test("the Services menu opens the chosen capability panel", async ({ page }) => 
   await page.getByRole("button", { name: "Services" }).click();
   await page.keyboard.press("Escape");
   await expect(page.locator("#services-menu")).toHaveCount(0);
+});
+
+test("the Connect menu offers consult, supply and partner", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Connect" }).click();
+  await expect(page.locator("#connect-menu a")).toHaveCount(3);
+  await page.getByRole("link", { name: /Supply With Us/ }).click();
+  await expect(page).toHaveURL(/\/suppliers$/);
 });

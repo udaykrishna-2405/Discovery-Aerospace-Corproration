@@ -6,11 +6,18 @@ import { slug } from "@/lib/slug";
 
 // Parts is added in phase 3.
 const NAV = [
-  { href: "/commercial-aviation", label: "Commercial Aviation" },
+  { href: "/commercial-aviation", label: "Aviation" },
   { href: "/space-systems", label: "Space Systems" },
-  { href: "/consult-with-us", label: "Consult With Us" },
-  { href: "/suppliers", label: "Suppliers" },
 ];
+
+// TODO(content): Partner With Us goes to Contact until it has its own page and form.
+const CONNECT = [
+  { href: "/consult-with-us", label: "Consult With Us", line: "Join our global network of aviation and space specialists." },
+  { href: "/suppliers", label: "Supply With Us", line: "Offer aircraft, helicopter and space components as a supplier." },
+  { href: "/contact", label: "Partner With Us", line: "Talk to us about working together on aviation or space projects." },
+];
+
+type Menu = "services" | "connect" | null;
 
 export type ServiceGroup = { label: string; href: string; items: string[] };
 
@@ -25,8 +32,8 @@ function openPanelFromHash() {
 export function TopBar({ services }: { services: ServiceGroup[] }) {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [menu, setMenu] = useState<Menu>(null);
+  const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -41,17 +48,17 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
 
   useEffect(openPanelFromHash, [pathname]);
 
-  // Close the Services menu on Escape or a click outside it.
+  // Close an open menu on Escape (focus back on its button) or on a click outside the nav.
   useEffect(() => {
     if (!menu) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMenu(false);
-        menuRef.current?.querySelector("button")?.focus();
+        setMenu(null);
+        document.querySelector<HTMLElement>(`[aria-controls="${menu}-menu"]`)?.focus();
       }
     };
     const onClick = (e: MouseEvent) => {
-      if (!menuRef.current?.contains(e.target as Node)) setMenu(false);
+      if (!navRef.current?.contains(e.target as Node)) setMenu(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
@@ -62,7 +69,7 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
   }, [menu]);
 
   const pick = () => {
-    setMenu(false);
+    setMenu(null);
     setOpen(false);
     setTimeout(openPanelFromHash, 50); // same-page links don't change the pathname
   };
@@ -76,25 +83,35 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
       </li>
     ));
 
+  const chevron = (up: boolean) => (
+    <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${up ? "rotate-180" : ""}`}>
+      <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+  const menuButton = (id: Exclude<Menu, null>, label: string) => (
+    <button type="button" className={`${NAV_LINK} flex items-center gap-2`} aria-expanded={menu === id} aria-controls={`${id}-menu`} onClick={() => setMenu((m) => (m === id ? null : id))}>
+      {label}
+      {chevron(menu === id)}
+    </button>
+  );
+  const PANEL = "absolute top-full mt-7 border border-white/10 bg-black/95 backdrop-blur-md";
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-crimson text-white transition-transform duration-300 ${hidden && !open && !menu ? "-translate-y-full" : ""}`}
+      className={`fixed inset-x-0 top-0 z-40 bg-linear-to-b from-crimson-bright via-crimson to-crimson-dark text-white transition-transform duration-300 ${hidden && !open && !menu ? "-translate-y-full" : ""}`}
     >
+      {/* Soft fade under the bar instead of a hard edge, so the crimson melts into the page. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full h-10 bg-linear-to-b from-crimson-dark/70 to-transparent" />
       <div className="flex h-20 items-center gap-10 px-6 sm:px-12 lg:px-24">
-        <Link href="/" className="mr-auto shrink-0" aria-label="Discovery Aerospace Corporation, home">
+        <Link href="/" className="mr-auto shrink-0 focus-visible:outline-1 focus-visible:outline-white/60" aria-label="Discovery Aerospace Corporation, home">
           {/* Brand rule: the website uses the logo on its crimson background, so it sits straight on the crimson bar. */}
           <img src="/brand/logo-flat-reversed.svg" alt="" width={92} height={68} />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
-          <div ref={menuRef} className="relative">
-            <button type="button" className={`${NAV_LINK} flex items-center gap-2`} aria-expanded={menu} aria-controls="services-menu" onClick={() => setMenu((m) => !m)}>
-              Services
-              <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${menu ? "rotate-180" : ""}`}>
-                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
-            </button>
-            {menu ? (
-              <div id="services-menu" className="absolute top-full -left-8 mt-6 grid w-[44rem] grid-cols-2 gap-10 border border-white/10 bg-black p-8">
+        <nav ref={navRef} aria-label="Main" className="hidden items-center gap-9 lg:flex">
+          <div className="relative">
+            {menuButton("services", "Services")}
+            {menu === "services" ? (
+              <div id="services-menu" className={`${PANEL} -left-8 grid w-[44rem] grid-cols-2 gap-10 p-8`}>
                 {services.map((g) => (
                   <div key={g.href}>
                     <Link href={g.href} className="label text-white" onClick={pick}>
@@ -118,13 +135,23 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
               {n.label}
             </Link>
           ))}
+          <div className="relative">
+            {menuButton("connect", "Connect")}
+            {menu === "connect" ? (
+              <div id="connect-menu" className={`${PANEL} right-0 grid w-[46rem] grid-cols-3 divide-x divide-white/10 py-8`}>
+                {CONNECT.map((c) => (
+                  <Link key={c.label} href={c.href} onClick={pick} className="group px-8 transition-colors hover:bg-white/[0.03]">
+                    <span className="label block text-white">{c.label}</span>
+                    <span className="mt-3 block text-sm leading-snug text-muted transition-colors group-hover:text-silver-light">{c.line}</span>
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </nav>
-        <Link href="/contact" className="btn border-white bg-white px-5 py-3.5 text-crimson hover:bg-transparent hover:text-white max-sm:hidden">
-          Contact
-        </Link>
         <button
           type="button"
-          className="label xl:hidden"
+          className="label lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((o) => !o)}
@@ -133,7 +160,7 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
         </button>
       </div>
       {open ? (
-        <nav id="mobile-nav" aria-label="Main" className="flex max-h-[calc(100svh-4.5rem)] flex-col gap-6 overflow-y-auto border-t border-white/10 px-6 py-8 sm:px-12 xl:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="flex max-h-[calc(100svh-5rem)] flex-col gap-6 overflow-y-auto border-t border-white/10 px-6 py-8 sm:px-12 lg:hidden">
           <details className="group">
             <summary className="label flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
               Services
@@ -148,11 +175,29 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
               </div>
             ))}
           </details>
-          {[...NAV, { href: "/contact", label: "Contact" }].map((n) => (
+          {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="label" onClick={() => setOpen(false)}>
               {n.label}
             </Link>
           ))}
+          <details className="group">
+            <summary className="label flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+              Connect
+              <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 transition-transform group-open:rotate-180">
+                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </summary>
+            <ul className="mt-4 divide-y divide-white/10 border-l border-white/15 pl-4">
+              {CONNECT.map((c) => (
+                <li key={c.label}>
+                  <Link href={c.href} onClick={pick} className="block py-3">
+                    <span className="label block">{c.label}</span>
+                    <span className="mt-1 block text-sm text-muted">{c.line}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
         </nav>
       ) : null}
     </header>

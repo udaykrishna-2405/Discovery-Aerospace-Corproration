@@ -70,13 +70,13 @@
   @apply font-display text-[0.8125rem] font-semibold tracking-[0.16em] uppercase;
 }
 @utility btn {
-  @apply label inline-block border-2 border-current px-7 py-4 no-underline transition-colors;
+  @apply label inline-block border border-current px-7 py-4 no-underline transition-colors;
 }
 @utility btn-solid {
   @apply btn border-crimson bg-crimson text-white hover:border-crimson-dark hover:bg-crimson-dark;
 }
 @utility btn-ghost-dark {
-  @apply btn text-white hover:bg-white hover:text-black;
+  @apply btn border-white/55 text-white hover:border-white hover:bg-white hover:text-black;
 }
 @utility btn-ghost-light {
   @apply btn-ghost-dark;

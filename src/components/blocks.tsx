@@ -46,6 +46,8 @@ export function Hero({
       ) : null}
       {/* Keeps the white headline readable over bright parts of any photo. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/40 to-black/10" />
+      {/* Carries the header's deep crimson down into the photo so the two blend. */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-72 bg-linear-to-b from-crimson-dark/80 via-crimson-dark/25 to-transparent" />
       <StarField />
       <h1
         data-split
@@ -74,9 +76,10 @@ export function Section({
   children: React.ReactNode;
   labelledBy?: string;
 }) {
-  const bg = tone === "light" ? "bg-night" : tone === "band" ? "bg-crimson text-white" : "bg-black";
+  // The crimson band fades in from the page and out into the footer, so it has no hard edges.
+  const bg = tone === "light" ? "border-t border-white/10 bg-night" : tone === "band" ? "bg-linear-to-b from-black via-crimson to-black text-white" : "border-t border-white/10 bg-black";
   return (
-    <section id={id} aria-labelledby={labelledBy} data-band={tone === "band" ? "" : undefined} data-vehicle={rocket ? "rocket" : undefined} className={`gutter border-t border-white/10 py-24 sm:py-36 ${bg} ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} data-band={tone === "band" ? "" : undefined} data-vehicle={rocket ? "rocket" : undefined} className={`gutter py-24 sm:py-36 ${bg} ${className}`}>
       <div data-reveal>{children}</div>
     </section>
   );
@@ -136,10 +139,10 @@ export function CardList({ cards, numbered }: { cards: Card[]; numbered?: boolea
 /** Home page panel: headline, one line and a link, with a photo beside it on wide screens. */
 export function TeaserBlock({ teaser, href, id }: { teaser: Teaser; href: string; id: string }) {
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+    <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] lg:gap-16">
       <div>
         {/* Half-width column: one size down so the longest word fits beside the photo. */}
-        <Headline id={id} size="text-[clamp(1.875rem,3.6vw,3.5rem)]">{teaser.headline}</Headline>
+        <Headline id={id} size="text-[clamp(1.75rem,3.2vw,3rem)]">{teaser.headline}</Headline>
         <p className="mt-6 max-w-[34ch] text-xl text-muted">{teaser.line}</p>
         <Link href={href} className="text-link mt-8 inline-block">
           {teaser.linkLabel}
@@ -150,12 +153,12 @@ export function TeaserBlock({ teaser, href, id }: { teaser: Teaser; href: string
         <img data-parallax
           src={sized(teaser.imageUrl, 960)}
           srcSet={srcSet(teaser.imageUrl)}
-          sizes="(min-width: 1024px) 45vw, 100vw"
+          sizes="(min-width: 1024px) 60vw, 100vw"
           alt={teaser.imageAlt ?? ""}
           loading="lazy"
           width={1600}
           height={1067}
-          className="aspect-[3/2] h-auto w-full scale-110 object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+          className="aspect-[4/3] h-auto w-full scale-110 object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
         />
         </Link>
       ) : null}

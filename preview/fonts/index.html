@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Font options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,600&family=Inter:wght@400&family=Montserrat:wght@600&family=Outfit:wght@500;600&family=Sora:wght@500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #120609; color: #f2f1f5; font: 17px/1.6 Inter, sans-serif; }
+  section { padding: 0 0 56px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .bar { display: flex; align-items: center; gap: 36px; height: 64px; padding: 0 64px; background: linear-gradient(#a8172b, #7a0e1e 55%, #5b0917); }
+  .bar b { margin-right: auto; font-size: 13px; letter-spacing: .1em; opacity: .7; }
+  .bar span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .body { padding: 40px 64px 0; }
+  h1 { margin: 0; font-size: 64px; line-height: .98; letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+  h2 { margin: 28px 0 0; font-size: 30px; line-height: 1.1; color: #fff; }
+  p { margin: 14px 0 0; max-width: 52ch; color: #a6a9b2; }
+  .btn { display: inline-block; margin-top: 24px; padding: 13px 26px; border: 1px solid rgba(255,255,255,.55); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<template id="t">
+  <section>
+    <div class="bar"><b></b><span>Services</span><span>Aviation</span><span>Space Systems</span><span>Connect</span></div>
+    <div class="body">
+      <h1>Exploring<br>new frontiers</h1>
+      <h2>Aircraft Technical &amp; Operational Asset Management</h2>
+      <p>Body text stays in Inter: Systems engineering and program governance from ConOps to end-of-life.</p>
+      <span class="btn">Space Systems</span>
+    </div>
+  </section>
+</template>
+<script>
+  const fonts = [
+    ["Current: Montserrat", "Montserrat", ""],
+    ["A. Archivo Expanded (wide, engineered)", "Archivo", "font-stretch:125%"],
+    ["B. Space Grotesk (technical, distinctive)", "Space Grotesk", ""],
+    ["C. Sora (geometric, calm)", "Sora", ""],
+    ["D. Outfit (clean, light-footed)", "Outfit", ""],
+  ];
+  for (const [name, family, extra] of fonts) {
+    const s = document.getElementById("t").content.cloneNode(true);
+    s.querySelector("b").textContent = name;
+    s.querySelectorAll("h1,h2,.bar span,.btn").forEach((el) => (el.style.cssText = `font-family:'${family}';font-weight:600;${extra}`));
+    document.body.append(s);
+  }
+</script>
+</body>
+</html>

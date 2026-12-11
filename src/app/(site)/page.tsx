@@ -11,7 +11,7 @@ export default async function Home() {
       <Hero hero={home.hero}>
         <div className="mt-10 flex flex-wrap gap-4">
           <Link href="/commercial-aviation" className="btn-ghost-dark">
-            Commercial Aviation
+            Aviation
           </Link>
           <Link href="/space-systems" className="btn-ghost-dark">
             Space Systems
