@@ -2,7 +2,7 @@ import Link from "next/link";
 import { StarField } from "./StarField";
 import { slug } from "@/lib/slug";
 import { CONNECT } from "@/content/connect";
-import { FLAME, PLANE, ROCKET } from "@/lib/craft";
+import { Orbit } from "./Orbit";
 import type { Card, Hero as HeroContent, Panel, Teaser } from "@/content/defaults";
 
 // Built-in photos are pre-sized WebP files (/images/name-960.webp ...); Sanity photos are resized by its CDN.
@@ -175,9 +175,12 @@ export function TeaserBlock({ teaser, href, id, vehicle }: { teaser: Teaser; hre
 /** Home: who the company is, from the brief only. */
 export function About({ about }: { about: { headline: string; text: string; facts: string[] } }) {
   return (
-    <section aria-labelledby="about" data-vehicle="plane" className="gutter py-28 sm:py-40">
-      <Headline id="about" size="text-[clamp(2rem,4vw,3.75rem)]">{about.headline}</Headline>
-      <SectorFlip />
+    <section aria-labelledby="about" data-vehicle="plane" className="gutter overflow-x-clip py-28 sm:py-40">
+      <div className="relative w-fit">
+        <Headline id="about" size="text-[clamp(2rem,4vw,3.75rem)]">{about.headline}</Headline>
+        <SectorWord />
+        <Orbit />
+      </div>
       <p className="mt-8 max-w-[60ch] text-xl leading-relaxed text-silver-light">{about.text}</p>
       <ul className="mt-14 grid max-w-5xl border-t border-white/10 sm:grid-cols-3 sm:divide-x sm:divide-white/10">
         {about.facts.map((f) => (
@@ -190,44 +193,18 @@ export function About({ about }: { about: { headline: string; text: string; fact
   );
 }
 
-/**
- * "Across Aviation / Space Systems": a level plane, then a level rocket, flies through the middle of the word
- * and the word changes behind it as it passes. Pure CSS, one 8s loop.
- * With motion turned off it reads "Across Aviation and Space Systems".
- */
-function SectorFlip() {
+/** "Across Aviation / Space Systems", swapping in step with the craft lapping the company name (Orbit). */
+function SectorWord() {
   return (
     <p className="font-display mt-8 flex flex-wrap items-baseline gap-x-4 text-[clamp(1.25rem,2.4vw,2rem)] font-bold tracking-[0.06em] uppercase">
       <span className="text-muted">Across</span>
       <span className="sr-only">Aviation and Space Systems</span>
       <span className="text-white motion-safe:hidden">Aviation and Space Systems</span>
-      <span aria-hidden="true" className="relative inline-grid motion-reduce:hidden">
+      <span aria-hidden="true" className="inline-grid motion-reduce:hidden">
         <span className="[grid-area:1/1] animate-word-aviation text-signal">Aviation</span>
-        <span className="[grid-area:1/1] animate-word-space text-white">Space Systems</span>
-        <Craft path={PLANE} className="animate-cross-plane text-signal" trail="bg-linear-to-r from-transparent to-white/70" double />
-        <Craft path={ROCKET} flame className="animate-cross-rocket text-white" trail="bg-linear-to-r from-transparent via-silver/30 to-silver/80" />
+        <span className="[grid-area:1/1] animate-word-space text-white opacity-0">Space Systems</span>
       </span>
     </p>
-  );
-}
-
-/** A craft pointing right, centred on the wipe edge, with its exhaust trailing to the left. */
-function Craft({ path, className, trail, double, flame }: { path: string; className: string; trail: string; double?: boolean; flame?: boolean }) {
-  return (
-    <span className={`absolute top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 opacity-0 ${className}`}>
-      {double ? (
-        <>
-          <span className={`absolute top-[38%] right-1/2 h-px w-24 ${trail}`} />
-          <span className={`absolute top-[62%] right-1/2 h-px w-24 ${trail}`} />
-        </>
-      ) : (
-        <span className={`absolute top-1/2 right-1/2 h-2 w-28 -translate-y-1/2 rounded-full blur-[2px] ${trail}`} />
-      )}
-      <svg viewBox="0 0 24 24" className="relative h-full w-full rotate-90">
-        <path fill="currentColor" fillRule="evenodd" d={path} />
-        {flame ? <path d={FLAME} className="fill-nebula" /> : null}
-      </svg>
-    </span>
   );
 }
 
