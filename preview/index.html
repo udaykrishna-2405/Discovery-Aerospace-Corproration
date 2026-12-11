@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery Aerospace: Home preview</title>
+<!-- Preview only: the real site self-hosts these fonts with next/font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #7A0E1E; --crimson-dark: #5B0917; --crimson-bright: #A8172B;
+    --white: #FFFFFF; --silver: #DCDFE6; --silver-light: #F2F1F5;
+    --black: #000000; --ink: #1E1E22;
+    --gutter: clamp(24px, 6vw, 96px);
+    --rail: 96px; /* right margin kept clear for the flight path */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { font: 400 1.0625rem/1.6 Inter, system-ui, sans-serif; color: var(--ink); background: var(--white); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--crimson-bright); outline-offset: 3px; }
+
+  h1, h2 { font-family: Montserrat, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.1; }
+  h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); }
+  h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
+
+  .btn { display: inline-block; font: 600 0.8125rem/1 Montserrat, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; padding: 18px 28px; border: 2px solid currentColor; transition: background-color .2s, color .2s; }
+  .btn:hover { background: var(--white); color: var(--black); }
+  .btn-solid { background: var(--crimson); border-color: var(--crimson); color: var(--white); }
+  .btn-solid:hover { background: var(--crimson-dark); border-color: var(--crimson-dark); color: var(--white); }
+
+  /* Top bar */
+  .bar { position: fixed; inset: 0 0 auto; z-index: 10; height: 72px; display: flex; align-items: center; gap: 40px; padding: 0 var(--gutter); background: var(--white); transition: transform .3s; }
+  .bar.hidden { transform: translateY(-100%); }
+  .logo { font: 700 0.95rem/1 Montserrat, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--crimson); margin-right: auto; }
+  .bar nav { display: flex; gap: 32px; }
+  .bar nav a { font: 600 0.75rem/1 Montserrat, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+  .bar nav a:hover { color: var(--crimson); }
+  .bar .btn { padding: 14px 22px; }
+
+  section { min-height: clamp(520px, 80vh, 760px); display: flex; flex-direction: column; justify-content: center; padding: 140px calc(var(--gutter) + var(--rail)) 96px var(--gutter); }
+  section p { max-width: 34ch; font-size: 1.1875rem; margin-top: 20px; }
+  section .btn { margin-top: 36px; align-self: flex-start; }
+
+  .hero { min-height: clamp(640px, 100vh, 1000px); justify-content: flex-end; background: var(--black); color: var(--white); position: relative; overflow: hidden; }
+  .hero .placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: #6b6b73; font-size: .875rem; }
+  .hero .wordmark { font: 700 clamp(1rem, 2vw, 1.25rem)/1 Montserrat, sans-serif; letter-spacing: 0.3em; text-transform: uppercase; color: var(--silver); margin-bottom: 28px; position: relative; }
+  .hero h1, .hero .actions { position: relative; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .hero .actions .btn { margin-top: 0; }
+
+  .alt { background: var(--silver-light); }
+  .text-link { margin-top: 28px; font: 600 0.8125rem/1 Montserrat, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--crimson); text-underline-offset: 6px; }
+
+  .band { background: var(--crimson); color: var(--white); min-height: 640px; }
+  .band .btn:hover { color: var(--crimson); }
+
+  footer { background: var(--crimson); color: var(--white); padding: 48px var(--gutter); border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-wrap: wrap; gap: 16px 40px; font-size: .875rem; }
+  footer p { margin-right: auto; max-width: 60ch; }
+
+  /* Flight path */
+  .flight { position: absolute; top: 0; right: 0; width: var(--rail); pointer-events: none; z-index: 5; }
+  .flight path { fill: none; stroke: var(--crimson-bright); stroke-width: 1.5; stroke-dasharray: 2 8; stroke-linecap: round; opacity: .55; }
+  .plane { position: absolute; top: 0; left: 0; width: 40px; height: 40px; pointer-events: none; z-index: 6; color: var(--crimson-bright); transition: color .2s; }
+  .plane.on-band { color: var(--silver); }
+
+  @media (max-width: 900px) {
+    .bar nav { display: none; }
+    h1, h2 { letter-spacing: 0.08em; }
+    h1 { font-size: clamp(1.75rem, 8.5vw, 2.5rem); }
+    .band { min-height: 480px; }
+    :root { --rail: 0px; }
+    .flight, .plane { display: none; } /* phones: real site flies across the hero only */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .flight, .plane { display: none; }
+    .bar { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top">Discovery Aerospace</a>
+  <nav aria-label="Main">
+    <a href="#aviation">Commercial Aviation</a>
+    <a href="#space">Space Systems</a>
+    <a href="#network">Consult With Us</a>
+    <a href="#suppliers">Suppliers</a>
+  </nav>
+  <a class="btn btn-solid" href="#contact">Contact</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="placeholder" aria-hidden="true">TODO(content): full-bleed photo or muted video</div>
+    <div class="wordmark">Discovery Aerospace</div>
+    <h1>Exploring new<br>frontiers</h1>
+    <div class="actions">
+      <a class="btn" href="#aviation">Commercial Aviation</a>
+      <a class="btn" href="#space">Space Systems</a>
+    </div>
+  </section>
+
+  <section id="aviation">
+    <h2>Commercial<br>aviation</h2>
+    <p>Asset management and supply chain across the entire aircraft lifecycle.</p>
+    <a class="text-link" href="#aviation">Explore aviation</a>
+  </section>
+
+  <section id="space" class="alt">
+    <h2>Space<br>systems</h2>
+    <p>Systems engineering and program governance from ConOps to end-of-life.</p>
+    <a class="text-link" href="#space">Explore space systems</a>
+  </section>
+
+  <section id="network">
+    <h2>Global specialist<br>network</h2>
+    <p>A global network of aviation and space specialists.</p>
+    <a class="text-link" href="#network">Join the panel</a>
+  </section>
+
+  <section id="suppliers" class="alt">
+    <h2>Supply with<br>Discovery</h2>
+    <p>Certified parts and materials for aviation and space programs.</p>
+    <a class="text-link" href="#suppliers">Become a supplier</a>
+  </section>
+
+  <section id="contact" class="band">
+    <h2>Start a<br>project</h2>
+    <p>info@discoveryaerospace.aero</p>
+    <a class="btn" href="#contact">Contact us</a>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Discovery Aerospace Corporation Limited. Registered in England and Wales (Company No. 17607099).</p>
+  <a href="#top">Privacy</a>
+</footer>
+
+<svg class="flight" id="flight" aria-hidden="true"><path id="route"/></svg>
+<svg class="plane" id="plane" viewBox="0 0 24 24" aria-hidden="true">
+  <!-- simple airliner silhouette, nose pointing up -->
+  <path fill="currentColor" d="M12 1.5c.8 0 1.3 1 1.3 2.2v5.6l8.2 4.9v2l-8.2-2.5v4.6l2.4 1.8v1.6L12 20.8l-3.7.9v-1.6l2.4-1.8v-4.6l-8.2 2.5v-2l8.2-4.9V3.7c0-1.2.5-2.2 1.3-2.2z"/>
+</svg>
+
+<script>
+  // Top bar: hide on scroll down, show on scroll up.
+  const bar = document.getElementById('bar');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    bar.classList.toggle('hidden', scrollY > lastY && scrollY > 80);
+    lastY = scrollY;
+  }, { passive: true });
+
+  // Flight path: a gentle S-curve down the right margin, ending at the Contact band.
+  const flight = document.getElementById('flight'), route = document.getElementById('route');
+  const plane = document.getElementById('plane'), band = document.getElementById('contact');
+  let len = 0;
+  function layout() {
+    const end = band.offsetTop + band.offsetHeight / 2, w = flight.clientWidth || 96, x = w / 2;
+    flight.setAttribute('height', end); flight.style.height = end + 'px';
+    flight.setAttribute('viewBox', `0 0 ${w} ${end}`);
+    let d = `M ${x} 120`;
+    for (let y = 120, i = 0; y < end; y += 600, i++) {
+      const y2 = Math.min(y + 600, end);
+      d += ` C ${x + (i % 2 ? -28 : 28)} ${y + 200}, ${x + (i % 2 ? 28 : -28)} ${y2 - 200}, ${x} ${y2}`;
+    }
+    route.setAttribute('d', d);
+    len = route.getTotalLength();
+    move();
+  }
+  function move() {
+    const t = Math.min(1, scrollY / (band.offsetTop + band.offsetHeight / 2 - innerHeight / 2 || 1));
+    const p = route.getPointAtLength(t * len), q = route.getPointAtLength(Math.min(len, t * len + 1));
+    const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90;
+    const left = flight.getBoundingClientRect().left + scrollX;
+    plane.style.transform = `translate(${left + p.x - 20}px, ${p.y - 20}px) rotate(${angle}deg)`;
+    plane.classList.toggle('on-band', p.y > band.offsetTop);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('scroll', move, { passive: true });
+    addEventListener('resize', layout);
+    document.fonts.ready.then(layout);
+  }
+</script>
+</body>
+</html>
