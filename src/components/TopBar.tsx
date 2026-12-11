@@ -31,7 +31,6 @@ function openPanelFromHash() {
 
 export function TopBar({ services }: { services: ServiceGroup[] }) {
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<Menu>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -41,7 +40,6 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
     let lastY = window.scrollY;
     const onScroll = () => {
       setHidden(window.scrollY > lastY && window.scrollY > 80);
-      setScrolled(window.scrollY > 40);
       lastY = window.scrollY;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -100,13 +98,14 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
 
   return (
     <header
-      // Clear over the banner photo; a dark glass bar once the page scrolls or a menu is open.
-      className={`fixed inset-x-0 top-0 z-40 text-white transition-[transform,background-color] duration-300 ${scrolled || open || menu ? "bg-black/80 backdrop-blur-md" : ""} ${hidden && !open && !menu ? "-translate-y-full" : ""}`}
+      className={`fixed inset-x-0 top-0 z-40 isolate text-white transition-transform duration-300 ${hidden && !open && !menu ? "-translate-y-full" : ""}`}
     >
+      {/* The glossy red reaches below the bar and fades out, so it melts into the page instead of ending in a line. */}
+      <div aria-hidden="true" className="nebula pointer-events-none absolute inset-x-0 top-0 -z-10 h-40" />
       <div className="flex h-18 items-center gap-12 px-6 sm:px-12 lg:px-24">
-        {/* Brand rule: the website shows the logo on its own crimson ground, here as a tab hanging from the top edge. */}
-        <Link href="/" className="shrink-0 self-start bg-crimson px-3.5 pt-4 pb-3 focus-visible:outline-1 focus-visible:outline-white/60" aria-label="Discovery Aerospace Corporation, home">
-          <img src="/brand/logo-flat-reversed.svg" alt="" width={68} height={50} />
+        {/* Brand rule: the website shows the red-background logo, so it sits straight on the red. */}
+        <Link href="/" className="shrink-0 focus-visible:outline-1 focus-visible:outline-white/60" aria-label="Discovery Aerospace Corporation, home">
+          <img src="/brand/logo-flat-reversed.svg" alt="" width={76} height={56} />
         </Link>
         <nav ref={navRef} aria-label="Main" className="mr-auto hidden items-center gap-8 lg:flex">
           <div className="relative">
@@ -161,7 +160,7 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
         </button>
       </div>
       {open ? (
-        <nav id="mobile-nav" aria-label="Main" className="flex max-h-[calc(100svh-5rem)] flex-col gap-6 overflow-y-auto border-t border-white/10 px-6 py-8 sm:px-12 lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="flex max-h-[calc(100svh-5rem)] flex-col gap-6 overflow-y-auto border-t border-white/10 bg-black/95 px-6 py-8 sm:px-12 lg:hidden">
           <details className="group">
             <summary className="label flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
               Services

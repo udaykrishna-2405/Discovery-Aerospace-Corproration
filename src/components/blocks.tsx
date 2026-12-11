@@ -75,7 +75,7 @@ export function Section({
   labelledBy?: string;
 }) {
   // The crimson band fades in from the page and out into the footer, so it has no hard edges.
-  const bg = tone === "light" ? "border-t border-white/10 bg-night" : tone === "band" ? "bg-linear-to-b from-black via-crimson to-black text-white" : "border-t border-white/10 bg-black";
+  const bg = tone === "light" ? "border-t border-white/10 bg-night" : tone === "band" ? "bg-linear-to-b from-black via-nebula-deep to-black text-white" : "border-t border-white/10 bg-black";
   return (
     <section id={id} aria-labelledby={labelledBy} data-band={tone === "band" ? "" : undefined} data-vehicle={rocket ? "rocket" : undefined} className={`gutter py-24 sm:py-36 ${bg} ${className}`}>
       <div data-reveal>{children}</div>
