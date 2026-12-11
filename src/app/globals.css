@@ -33,10 +33,17 @@
     letter-spacing: 0.14em;
     line-height: 1.1;
   }
+  /* Small headings stay readable: less tracking than the big display lines. */
+  h3 {
+    letter-spacing: 0.08em;
+  }
   @media (max-width: 640px) {
     h1,
     h2 {
       letter-spacing: 0.08em;
+    }
+    h3 {
+      letter-spacing: 0.04em;
     }
   }
   @media (prefers-reduced-motion: reduce) {

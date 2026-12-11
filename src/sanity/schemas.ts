@@ -9,7 +9,7 @@ const hero = defineType({
   fields: [
     defineField({ name: "headline", title: "Headline (2–6 words)", type: "string", validation: (r) => r.required().max(60) }),
     defineField({ name: "subline", title: "Sub-line (under 15 words, optional)", type: "string", validation: (r) => r.max(110) }),
-    defineField({ name: "image", title: "Background photo", type: "image", options: { hotspot: true } }),
+    defineField({ name: "image", title: "Background photo (keep the subject near the centre)", type: "image" }),
     defineField({ name: "imageAlt", title: "Photo description (for screen readers)", type: "string" }),
     defineField({ name: "video", title: "Background video (optional, plays muted)", type: "file", options: { accept: "video/mp4,video/webm" } }),
   ],
