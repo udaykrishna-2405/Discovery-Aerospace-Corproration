@@ -12,8 +12,6 @@ field), and an uploaded photo always wins over the built-in one.
 | File | Where it shows | NASA ID | Source |
 |---|---|---|---|
 | `earth-sunrise` | Home banner | iss066e152098 | https://images.nasa.gov/details/iss066e152098 |
-| `cubesats` | Space Systems banner | iss072e352045 | https://images.nasa.gov/details/iss072e352045 |
-| `satellite` | Home space panel | PIA24105 | https://images.nasa.gov/details/PIA24105 |
 | `city-lights` | Consult With Us banner | iss029e012564 | https://images.nasa.gov/details/iss029e012564 |
 | `night-coast` | Home network panel | iss026e016368 | https://images.nasa.gov/details/iss026e016368 |
 | `hangar-side` | Suppliers banner, Home suppliers panel | LRC-2026-OCIO_P-02363 | https://images.nasa.gov/details/LRC-2026-OCIO_P-02363 |
@@ -21,8 +19,12 @@ field), and an uploaded photo always wins over the built-in one.
 
 Credit line, if one is ever shown: "Photos: NASA".
 
-## Company photo
+## Company images
 
-`discovery-hangar` (Commercial Aviation banner and Home aviation panel) was supplied by Discovery
-Aerospace on 11 Dec 2026. The original is `brand/photos/discovery-hangar-original.png`. The web
-version is cropped to leave out the tail, because the tail text is misspelled ("CORPCRATION").
+Supplied by Discovery Aerospace on 11 Dec 2026, with the official logo applied. The originals are in
+`brand/photos/`.
+
+| File | Where it shows |
+|---|---|
+| `discovery-hangar` | Commercial Aviation banner, Home aviation panel |
+| `discovery-satellite` | Space Systems banner, Home space panel |

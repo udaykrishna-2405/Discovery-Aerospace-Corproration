@@ -36,7 +36,7 @@ export const defaults = {
     hero: { headline: "Exploring new frontiers", imageUrl: "/images/earth-sunrise", imageAlt: "Sunrise over the curve of the Earth, seen from orbit" } as Hero,
     missions: [
       { headline: "Commercial aviation", line: "Asset management and supply chain across the entire aircraft lifecycle.", linkLabel: "Explore aviation", imageUrl: "/images/discovery-hangar", imageAlt: "An airliner in Discovery livery in a maintenance hangar, with engineers beside an open engine" },
-      { headline: "Space systems", line: "Systems engineering and program governance from ConOps to end-of-life.", linkLabel: "Explore space systems", imageUrl: "/images/satellite", imageAlt: "An Earth-observation satellite in orbit" },
+      { headline: "Space systems", line: "Systems engineering and program governance from ConOps to end-of-life.", linkLabel: "Explore space systems", imageUrl: "/images/discovery-satellite", imageAlt: "A satellite in Discovery colours in orbit above the Earth" },
       { headline: "Global specialist network", line: "A global network of aviation and space specialists.", linkLabel: "Join the panel", imageUrl: "/images/night-coast", imageAlt: "Coastal cities lit up at night, seen from orbit" },
     ] as Teaser[],
     suppliersTeaser: {
@@ -89,7 +89,7 @@ export const defaults = {
   },
 
   spacePage: {
-    hero: { headline: "Space systems", imageUrl: "/images/cubesats", imageAlt: "Small satellites deploying into orbit above the Earth" } as Hero,
+    hero: { headline: "Space systems", imageUrl: "/images/discovery-satellite", imageAlt: "A satellite in Discovery colours in orbit above the Earth" } as Hero,
     mission: MISSION.space,
     capabilities: [
       {
