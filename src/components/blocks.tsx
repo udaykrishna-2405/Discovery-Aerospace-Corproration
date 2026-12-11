@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { StarField } from "./StarField";
 import { slug } from "@/lib/slug";
+import { CONNECT } from "@/content/connect";
 import type { Card, Hero as HeroContent, Panel, Teaser } from "@/content/defaults";
 
 // Built-in photos are pre-sized WebP files (/images/name-960.webp ...); Sanity photos are resized by its CDN.
 const WIDTHS = [960, 1600, 2400];
 const sized = (url: string, w: number) => (url.startsWith("/") ? `${url}-${w}.webp` : `${url}?w=${w}&auto=format`);
 const srcSet = (url: string) => WIDTHS.map((w) => `${sized(url, w)} ${w}w`).join(", ");
+
+/** Which craft flies the flight path over a section: red plane, white rocket or white plane. */
+export type Vehicle = "red" | "rocket" | "plane";
 
 /** Full-bleed dark banner: photo or muted video from Sanity, black until one is uploaded. */
 export function Hero({
@@ -25,7 +29,7 @@ export function Hero({
     >
       {hero.videoUrl ? (
         <video
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-75"
+          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-55"
           src={hero.videoUrl}
           poster={hero.imageUrl ? sized(hero.imageUrl, 1600) : undefined}
           autoPlay
@@ -36,7 +40,7 @@ export function Hero({
         />
       ) : hero.imageUrl ? (
         <img
-          className="absolute inset-0 -z-10 h-full w-full animate-drift object-cover opacity-75"
+          className="absolute inset-0 -z-10 h-full w-full animate-drift object-cover opacity-55"
           src={sized(hero.imageUrl, 1600)}
           srcSet={srcSet(hero.imageUrl)}
           sizes="100vw"
@@ -45,7 +49,7 @@ export function Hero({
         />
       ) : null}
       {/* Keeps the white headline readable over bright parts of any photo. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/40 to-black/10" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/55 to-black/25" />
       <StarField />
       <h1
         data-split
@@ -138,9 +142,9 @@ export function CardList({ cards, numbered }: { cards: Card[]; numbered?: boolea
  * Home page panel: the whole photo, edge to edge and never cropped, with the text over its lower left
  * on wide screens (dark only behind the text) and below it on phones.
  */
-export function TeaserBlock({ teaser, href, id, rocket }: { teaser: Teaser; href: string; id: string; rocket?: boolean }) {
+export function TeaserBlock({ teaser, href, id, vehicle }: { teaser: Teaser; href: string; id: string; vehicle?: Vehicle }) {
   return (
-    <section aria-labelledby={id} data-vehicle={rocket ? "rocket" : undefined} className="relative isolate bg-black">
+    <section aria-labelledby={id} data-vehicle={vehicle} className="relative isolate bg-black">
       {teaser.imageUrl ? (
         <>
           <img
@@ -159,7 +163,7 @@ export function TeaserBlock({ teaser, href, id, rocket }: { teaser: Teaser; href
       <div className="gutter py-12 md:absolute md:inset-x-0 md:bottom-0 md:pb-20">
         <Headline id={id} size="text-[clamp(1.75rem,3.2vw,3rem)]">{teaser.headline}</Headline>
         <p className="mt-4 max-w-[38ch] text-lg text-silver-light">{teaser.line}</p>
-        <Link href={href} className="btn-ghost-dark mt-8">
+        <Link href={href} className="btn-red mt-8">
           {teaser.linkLabel}
         </Link>
       </div>
@@ -167,14 +171,39 @@ export function TeaserBlock({ teaser, href, id, rocket }: { teaser: Teaser; href
   );
 }
 
-export function ContactBand({ headline, line, linkLabel }: { headline: string; line: string; linkLabel: string }) {
+/** Home: who the company is, from the brief only. */
+export function About({ about }: { about: { headline: string; text: string; facts: string[] } }) {
   return (
-    <Section id="contact-band" tone="band" labelledBy="contact-band-title">
-      <Headline id="contact-band-title">{headline}</Headline>
-      <p className="mt-5 text-lg">{line}</p>
-      <Link href="/contact" className="btn mt-10 text-white hover:bg-white hover:text-crimson">
-        {linkLabel}
-      </Link>
-    </Section>
+    <section aria-labelledby="about" data-vehicle="plane" className="gutter py-28 sm:py-40">
+      <Headline id="about">{about.headline}</Headline>
+      <p className="mt-8 max-w-[60ch] text-xl leading-relaxed text-silver-light">{about.text}</p>
+      <ul className="mt-14 grid max-w-5xl border-t border-white/10 sm:grid-cols-3 sm:divide-x sm:divide-white/10">
+        {about.facts.map((f) => (
+          <li key={f} className="py-6 text-muted sm:px-8 sm:first:pl-0">
+            {f}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Home closer: the three ways to work with Discovery, in the site's red-to-black. */
+export function Closer({ headline }: { headline: string }) {
+  return (
+    <section id="closer" aria-labelledby="closer-title" className="gutter bg-linear-to-b from-black via-nebula-deep/80 to-black py-28 sm:py-40">
+      <Headline id="closer-title">{headline}</Headline>
+      <ul className="mt-14 grid border-t border-white/15 md:grid-cols-3 md:divide-x md:divide-white/15">
+        {CONNECT.map((c) => (
+          <li key={c.label} className="md:px-8 md:first:pl-0">
+            <Link href={c.href} className="group block py-8">
+              <span className="label block text-white">{c.label}</span>
+              <span className="mt-3 block max-w-[30ch] text-silver-light">{c.line}</span>
+              <span aria-hidden="true" className="mt-6 inline-block h-px w-10 bg-white/50 transition-[width] duration-300 group-hover:w-20" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

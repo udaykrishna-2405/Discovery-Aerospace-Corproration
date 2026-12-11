@@ -69,9 +69,18 @@ const homePage = defineType({
   type: "document",
   fields: [
     defineField({ name: "hero", type: "hero" }),
-    defineField({ name: "missions", title: "Mission panels (aviation, space, network)", type: "array", of: [defineArrayMember({ type: "teaser" })], validation: (r) => r.length(3) }),
-    defineField({ name: "suppliersTeaser", type: "teaser" }),
-    defineField({ name: "contactBand", title: "Crimson contact band", type: "teaser" }),
+    defineField({ name: "missions", title: "Sector panels (aviation, space)", type: "array", of: [defineArrayMember({ type: "teaser" })], validation: (r) => r.length(2) }),
+    defineField({
+      name: "about",
+      title: "About us",
+      type: "object",
+      fields: [
+        defineField({ name: "headline", type: "string" }),
+        defineField({ name: "text", type: "text", rows: 4 }),
+        strings("facts", "Key facts (one line each)"),
+      ],
+    }),
+    defineField({ name: "closingHeadline", title: "Closing section headline", type: "string" }),
   ],
 });
 
@@ -162,7 +171,7 @@ export const schemaTypes = [hero, panel, card, teaser, siteSettings, homePage, s
 /** One fixed document per page. The document id is the content key used by the website. */
 export const singletons = [
   { id: "homePage", type: "homePage", title: "Home page" },
-  { id: "aviationPage", type: "sectorPage", title: "Commercial aviation page" },
+  { id: "aviationPage", type: "sectorPage", title: "Aviation page" },
   { id: "spacePage", type: "sectorPage", title: "Space systems page" },
   { id: "consultPage", type: "consultPage", title: "Consult with us page" },
   { id: "suppliersPage", type: "suppliersPage", title: "Suppliers page" },

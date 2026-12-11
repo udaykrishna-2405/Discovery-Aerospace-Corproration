@@ -3,18 +3,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { slug } from "@/lib/slug";
+import { CONNECT } from "@/content/connect";
 
 // Parts is added in phase 3.
 const NAV = [
   { href: "/commercial-aviation", label: "Aviation" },
   { href: "/space-systems", label: "Space Systems" },
-];
-
-// TODO(content): Partner With Us goes to Contact until it has its own page and form.
-const CONNECT = [
-  { href: "/consult-with-us", label: "Consult With Us", line: "Join our global network of aviation and space specialists." },
-  { href: "/suppliers", label: "Supply With Us", line: "Offer aircraft, helicopter and space components as a supplier." },
-  { href: "/contact", label: "Partner With Us", line: "Talk to us about working together on aviation or space projects." },
 ];
 
 type Menu = "services" | "connect" | null;

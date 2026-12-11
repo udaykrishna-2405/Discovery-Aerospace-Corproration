@@ -11,7 +11,6 @@ const QUERY = `*[_id == $id][0]{
   ...,
   hero{..., "imageUrl": image.asset->url, "videoUrl": video.asset->url},
   missions[]{..., "imageUrl": image.asset->url},
-  suppliersTeaser{..., "imageUrl": image.asset->url},
   "termsPdfUrl": termsPdf.asset->url,
   "qualityPdfUrl": qualityPdf.asset->url
 }`;

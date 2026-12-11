@@ -35,22 +35,20 @@ export const defaults = {
   homePage: {
     hero: { headline: "Exploring new frontiers", imageUrl: "/images/earth-sunrise", imageAlt: "Sunrise over the curve of the Earth, seen from orbit" } as Hero,
     missions: [
-      { headline: "Commercial aviation", line: "Asset management and supply chain across the entire aircraft lifecycle.", linkLabel: "Explore aviation", imageUrl: "/images/discovery-hangar", imageAlt: "An airliner in Discovery livery in a maintenance hangar, with engineers beside an open engine" },
+      { headline: "Aviation", line: "Asset management and supply chain across the entire aircraft lifecycle.", linkLabel: "Explore aviation", imageUrl: "/images/discovery-hangar", imageAlt: "An airliner in Discovery livery in a maintenance hangar, with engineers beside an open engine" },
       { headline: "Space systems", line: "Systems engineering and program governance from ConOps to end-of-life.", linkLabel: "Explore space systems", imageUrl: "/images/discovery-satellite", imageAlt: "A satellite in Discovery colours in orbit above the Earth" },
-      { headline: "Global specialist network", line: "A global network of aviation and space specialists.", linkLabel: "Join the panel", imageUrl: "/images/night-coast", imageAlt: "Coastal cities lit up at night, seen from orbit" },
     ] as Teaser[],
-    suppliersTeaser: {
-      headline: "Supply with Discovery",
-      line: "Certified parts and materials for aviation and space programs.",
-      linkLabel: "Become a supplier",
-      imageUrl: "/images/hangar-side",
-      imageAlt: "An airliner parked in a large maintenance hangar",
-    } as Teaser,
-    contactBand: { headline: "Start a project", line: "info@discoveryaerospace.aero", linkLabel: "Contact us" } as Teaser,
+    // Facts only from the brief: the mission paragraph, registration and registered office.
+    about: {
+      headline: "About us",
+      text: MISSION.company,
+      facts: ["UK-based, registered in England and Wales", "Company No. 17607099", "Registered office in London"],
+    },
+    closingHeadline: "Work with Discovery",
   },
 
   aviationPage: {
-    hero: { headline: "Commercial aviation", imageUrl: "/images/discovery-hangar", imageAlt: "An airliner in Discovery livery in a maintenance hangar, with engineers beside an open engine" } as Hero,
+    hero: { headline: "Aviation", subline: "Technical asset management and supply chain operations across the entire aircraft lifecycle.", imageUrl: "/images/discovery-hangar", imageAlt: "An airliner in Discovery livery in a maintenance hangar, with engineers beside an open engine" } as Hero,
     mission: MISSION.aviation,
     capabilities: [
       {
@@ -89,7 +87,7 @@ export const defaults = {
   },
 
   spacePage: {
-    hero: { headline: "Space systems", imageUrl: "/images/discovery-satellite", imageAlt: "A satellite in Discovery colours in orbit above the Earth" } as Hero,
+    hero: { headline: "Space systems", subline: "Systems engineering and program governance for satellite and orbital missions, from concept to end-of-life.", imageUrl: "/images/discovery-satellite", imageAlt: "A satellite in Discovery colours in orbit above the Earth" } as Hero,
     mission: MISSION.space,
     capabilities: [
       {
@@ -130,7 +128,7 @@ export const defaults = {
   },
 
   suppliersPage: {
-    hero: { headline: "Supply with Discovery", subline: "Join the network that sources parts for aviation and space programs.", imageUrl: "/images/hangar-side", imageAlt: "An airliner parked in a large maintenance hangar" } as Hero,
+    hero: { headline: "Supply with Discovery", subline: "Join the network that sources parts for aviation and space programs.", imageUrl: "/images/discovery-hangar", imageAlt: "An airliner in Discovery livery in a maintenance hangar, with engineers beside an open engine" } as Hero,
     sourceHeadline: "What we source",
     sourceCards: [
       { title: "Aircraft components & rotables" },

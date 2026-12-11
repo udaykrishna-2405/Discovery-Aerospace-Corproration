@@ -13,8 +13,6 @@ field), and an uploaded photo always wins over the built-in one.
 |---|---|---|---|
 | `earth-sunrise` | Home banner | iss066e152098 | https://images.nasa.gov/details/iss066e152098 |
 | `city-lights` | Consult With Us banner | iss029e012564 | https://images.nasa.gov/details/iss029e012564 |
-| `night-coast` | Home network panel | iss026e016368 | https://images.nasa.gov/details/iss026e016368 |
-| `hangar-side` | Suppliers banner, Home suppliers panel | LRC-2026-OCIO_P-02363 | https://images.nasa.gov/details/LRC-2026-OCIO_P-02363 |
 | `pad-sunset` | Contact banner | Artemis II at the pad sunset 01282026_14 | https://images.nasa.gov (search the ID) |
 
 Credit line, if one is ever shown: "Photos: NASA".
@@ -26,5 +24,5 @@ Supplied by Discovery Aerospace on 11 Dec 2026, with the official logo applied. 
 
 | File | Where it shows |
 |---|---|
-| `discovery-hangar` | Commercial Aviation banner, Home aviation panel |
+| `discovery-hangar` | Aviation banner, Suppliers banner, Home aviation panel |
 | `discovery-satellite` | Space Systems banner, Home space panel |

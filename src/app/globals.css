@@ -68,7 +68,7 @@
 }
 
 /* Reusable classes (Tailwind v4 utilities, so they can be combined with @apply). */
-/* The site's one red treatment (as in the "Start a project" band): deep red that fades to black.
+/* The site's one red treatment: deep red that fades to black.
    Used on the header, where the red sits behind the menu and melts into the page below. */
 @utility nebula {
   background: linear-gradient(to bottom, var(--color-nebula-deep) 0%, #7a0e1e 38%, rgb(15 14 22 / 0.75) 72%, transparent 100%);
@@ -87,6 +87,10 @@
 }
 @utility btn-ghost-dark {
   @apply btn border-white/45 bg-black/35 text-white hover:border-white hover:bg-white hover:text-black;
+}
+/* The site's red-to-black, on a button. */
+@utility btn-red {
+  @apply btn border-white/20 bg-linear-to-b from-nebula-deep to-[#3d0812] text-white hover:border-white/60 hover:from-nebula hover:to-nebula-deep;
 }
 @utility btn-ghost-light {
   @apply btn-ghost-dark;

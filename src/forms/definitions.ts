@@ -128,7 +128,7 @@ export const FORMS: Record<FormId, FormDef> = {
         title: "Experience",
         fields: [
           { kind: "select", name: "sector", label: "Primary sector", required: true, options: [
-            { value: "aviation", label: "Commercial Aviation" },
+            { value: "aviation", label: "Aviation" },
             { value: "space", label: "Space Systems" },
             { value: "both", label: "Both" },
           ], half: true },

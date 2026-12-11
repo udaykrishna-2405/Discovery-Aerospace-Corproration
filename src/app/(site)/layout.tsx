@@ -36,7 +36,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const [settings, env, aviation, space] = await Promise.all([getContent("siteSettings"), cfEnv(), getContent("aviationPage"), getContent("spacePage")]);
   // The Services menu lists the capability panels, so editing a panel in /admin updates the menu too.
   const services = [
-    { label: "Commercial aviation", href: "/commercial-aviation", items: aviation.capabilities.map((c) => c.title) },
+    { label: "Aviation", href: "/commercial-aviation", items: aviation.capabilities.map((c) => c.title) },
     { label: "Space systems", href: "/space-systems", items: space.capabilities.map((c) => c.title) },
   ];
 

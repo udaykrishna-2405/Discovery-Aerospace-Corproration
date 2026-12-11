@@ -119,6 +119,6 @@ test("the Connect menu offers consult, supply and partner", async ({ page }) => 
   await page.goto("/");
   await page.getByRole("button", { name: "Connect" }).click();
   await expect(page.locator("#connect-menu a")).toHaveCount(3);
-  await page.getByRole("link", { name: /Supply With Us/ }).click();
+  await page.locator("#connect-menu").getByRole("link", { name: /Supply With Us/ }).click();
   await expect(page).toHaveURL(/\/suppliers$/);
 });

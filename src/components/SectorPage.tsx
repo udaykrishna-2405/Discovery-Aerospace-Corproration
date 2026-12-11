@@ -3,7 +3,7 @@ import type { FormId } from "@/forms/definitions";
 import { Headline, Hero, Panels, Section } from "./blocks";
 import { Form } from "./Form";
 
-/** Commercial aviation and space systems share one layout: mission, capabilities, enquiry form. */
+/** Aviation and space systems share one layout: mission, capabilities, enquiry form. */
 export function SectorPage({
   page,
   form,

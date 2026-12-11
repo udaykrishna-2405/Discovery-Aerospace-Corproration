@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ContactBand, Hero, TeaserBlock } from "@/components/blocks";
+import { About, Closer, Hero, TeaserBlock } from "@/components/blocks";
 import { getContent } from "@/sanity/content";
 
-const MISSION_LINKS = ["/commercial-aviation", "/space-systems", "/consult-with-us"];
+const MISSION_LINKS = ["/commercial-aviation", "/space-systems"];
 
 export default async function Home() {
   const home = await getContent("homePage");
@@ -20,11 +20,10 @@ export default async function Home() {
       </Hero>
 
       {home.missions.map((m, i) => (
-        <TeaserBlock key={m.headline} teaser={m} href={MISSION_LINKS[i] ?? "/"} id={`mission-${i}`} rocket={i === 1} />
+        <TeaserBlock key={m.headline} teaser={m} href={MISSION_LINKS[i] ?? "/"} id={`mission-${i}`} vehicle={i ? "rocket" : "red"} />
       ))}
-      <TeaserBlock teaser={home.suppliersTeaser} href="/suppliers" id="suppliers-teaser" />
-
-      <ContactBand {...home.contactBand} />
+      <About about={home.about} />
+      <Closer headline={home.closingHeadline} />
     </>
   );
 }
