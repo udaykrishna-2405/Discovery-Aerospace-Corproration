@@ -15,7 +15,7 @@ export function CookieNotice({ text }: { text: string }) {
   if (acknowledged) return null;
 
   return (
-    <div role="region" aria-label="Cookie notice" className="fixed inset-x-4 bottom-4 z-30 flex max-w-xl flex-wrap items-center gap-4 bg-ink p-5 text-sm text-white sm:left-auto">
+    <div role="region" aria-label="Cookie notice" className="fixed inset-x-4 bottom-4 z-30 flex max-w-xl flex-wrap items-center gap-4 border border-white/15 bg-night p-5 text-sm text-white sm:left-auto">
       <p className="flex-1 basis-64">
         {text}{" "}
         <Link href="/privacy" className="underline underline-offset-4">

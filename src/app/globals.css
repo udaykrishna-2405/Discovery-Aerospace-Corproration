@@ -8,8 +8,11 @@
   --color-silver-light: #f2f1f5;
   --color-ink: #1e1e22;
   --color-available: #2ecc71;
-  /* Body grey for small print on white: 7.5:1 on #fff */
-  --color-muted: #4a4a52;
+  /* Night theme: black pages, one raised step, silver text. */
+  --color-night: #0c0c10;
+  --color-muted: #a6a9b2; /* secondary text, 8:1 on black */
+  --color-alert: #ff8a95; /* errors and required marks, readable on black */
+  --animate-drift: drift 24s ease-out both;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-montserrat), system-ui, sans-serif;
@@ -18,30 +21,28 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
   body {
-    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+    @apply bg-black font-sans text-[1.0625rem] leading-relaxed text-silver-light antialiased;
   }
   :focus-visible {
-    outline: 3px solid var(--color-crimson-bright);
+    outline: 3px solid #fff;
     outline-offset: 3px;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-bold uppercase;
-    letter-spacing: 0.14em;
-    line-height: 1.1;
+    @apply font-display font-bold text-white uppercase;
+    letter-spacing: 0.04em;
+    line-height: 0.95;
   }
   /* Small headings stay readable: less tracking than the big display lines. */
   h3 {
     letter-spacing: 0.08em;
+    line-height: 1.25;
   }
   @media (max-width: 640px) {
-    h1,
-    h2 {
-      letter-spacing: 0.08em;
-    }
     h3 {
       letter-spacing: 0.04em;
     }
@@ -76,11 +77,21 @@
   @apply btn text-white hover:bg-white hover:text-black;
 }
 @utility btn-ghost-light {
-  @apply btn text-crimson hover:bg-crimson hover:text-white;
+  @apply btn-ghost-dark;
 }
 @utility text-link {
-  @apply label text-crimson underline underline-offset-[6px] hover:text-crimson-dark;
+  @apply label text-white underline decoration-crimson-bright decoration-2 underline-offset-[8px] transition-colors hover:decoration-white;
 }
 @utility field {
-  @apply mt-2 block w-full border border-ink/40 bg-white px-4 py-3 text-base text-ink focus:border-crimson-bright;
+  @apply mt-2 block w-full border border-white/25 bg-white/5 px-4 py-3 text-base text-white transition-colors focus:border-white;
+}
+
+/* Slow push-in on banner photos (turned off by the reduced-motion rule above). */
+@keyframes drift {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
 }

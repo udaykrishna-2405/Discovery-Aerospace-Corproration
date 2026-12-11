@@ -107,12 +107,12 @@ export function FormRenderer({ formId, options, siteKey, hidden = {}, links = {}
     <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-10 max-w-3xl" aria-describedby={message ? `${uid}-msg` : undefined}>
       {def.steps.length > 1 ? (
         <div className="mb-10">
-          <p className="label text-ink" aria-live="polite">
+          <p className="label text-silver" aria-live="polite">
             Step {step + 1} of {def.steps.length}: {def.steps[step].title}
           </p>
           <div className="mt-3 flex gap-1.5" aria-hidden="true">
             {def.steps.map((s, i) => (
-              <span key={s.title} className={`h-1 flex-1 ${i <= step ? "bg-crimson" : "bg-silver"}`} />
+              <span key={s.title} className={`h-1 flex-1 ${i <= step ? "bg-crimson-bright" : "bg-white/15"}`} />
             ))}
           </div>
         </div>
@@ -149,7 +149,7 @@ export function FormRenderer({ formId, options, siteKey, hidden = {}, links = {}
       {last ? <Turnstile key={attempt} siteKey={siteKey} /> : null}
 
       {message ? (
-        <p id={`${uid}-msg`} role="alert" className="mt-8 font-semibold text-crimson">
+        <p id={`${uid}-msg`} role="alert" className="mt-8 font-semibold text-alert">
           {message}
         </p>
       ) : null}
@@ -201,14 +201,14 @@ function FieldInput({
     </span>
   ) : null;
   const err = error ? (
-    <span id={`${id}-err`} className="mt-2 block text-sm font-semibold text-crimson">
+    <span id={`${id}-err`} className="mt-2 block text-sm font-semibold text-alert">
       {error}
     </span>
   ) : null;
   const label = (
     <>
       {f.label}
-      {f.required ? <span className="text-crimson"> *</span> : null}
+      {f.required ? <span className="text-alert"> *</span> : null}
     </>
   );
 
@@ -223,7 +223,7 @@ function FieldInput({
             <span>{label}</span>
           </label>
           {link && f.link ? (
-            <Link href={link} className="mt-1 ml-8 inline-block text-sm text-crimson underline underline-offset-4" target={link.startsWith("http") ? "_blank" : undefined}>
+            <Link href={link} className="mt-1 ml-8 inline-block text-sm text-white underline decoration-crimson-bright underline-offset-4" target={link.startsWith("http") ? "_blank" : undefined}>
               {f.link.text}
             </Link>
           ) : null}
@@ -278,7 +278,7 @@ function FieldInput({
         <label htmlFor={id} className={`block font-medium ${span}`}>
           {label}
           {hint}
-          <input {...common} type="file" accept={ACCEPT[f.accept]} multiple={f.multiple} className="field file:mr-4 file:border-0 file:bg-silver-light file:px-4 file:py-2" />
+          <input {...common} type="file" accept={ACCEPT[f.accept]} multiple={f.multiple} className="field file:mr-4 file:border-0 file:bg-white file:text-black file:px-4 file:py-2" />
           {err}
         </label>
       );

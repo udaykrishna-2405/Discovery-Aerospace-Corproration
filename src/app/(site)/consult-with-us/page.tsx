@@ -19,7 +19,7 @@ export default async function Page() {
         </h2>
         <p className="max-w-[55ch] text-lg sm:text-xl">{page.intro}</p>
         {/* Phase 2: globe of available specialists, one green pin per city. */}
-        <div className="mt-14 flex aspect-[2/1] max-w-5xl items-center justify-center bg-silver-light p-8 text-center text-ink">
+        <div className="mt-14 flex aspect-[2/1] max-w-5xl items-center justify-center border border-white/10 bg-night p-8 text-center text-muted">
           {page.globePlaceholder}
         </div>
       </Section>

@@ -25,6 +25,32 @@ export function Motion({ planeEnabled }: { planeEnabled: boolean }) {
       for (const el of gsap.utils.toArray<HTMLElement>("[data-reveal]")) {
         gsap.from(el, { y: 28, opacity: 0, duration: 0.9, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
       }
+      // Big headlines rise in word by word from behind a mask.
+      for (const h of gsap.utils.toArray<HTMLElement>("[data-split]")) {
+        if (!h.dataset.done) {
+          h.dataset.done = "1";
+          const words = (h.textContent ?? "").split(/\s+/).filter(Boolean);
+          h.setAttribute("aria-label", h.textContent ?? "");
+          h.replaceChildren(...words.flatMap((w, i): Node[] => {
+            const mask = document.createElement("span");
+            mask.className = "inline-block overflow-hidden pb-[0.08em] align-bottom";
+            mask.setAttribute("aria-hidden", "true");
+            const inner = document.createElement("span");
+            inner.className = "inline-block";
+            inner.textContent = w;
+            mask.appendChild(inner);
+            return i ? [document.createTextNode(" "), mask] : [mask];
+          }));
+        }
+        gsap.from(h.querySelectorAll(":scope > span > span"), {
+          yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.08,
+          scrollTrigger: { trigger: h, start: "top 90%", once: true },
+        });
+      }
+      // Photos drift slower than the page as it scrolls.
+      for (const img of gsap.utils.toArray<HTMLElement>("[data-parallax]")) {
+        gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+      }
     });
     return () => mm.revert();
   }, [pathname]);
@@ -79,8 +105,8 @@ export function Motion({ planeEnabled }: { planeEnabled: boolean }) {
       const left = parseFloat(track.style.left) || 0;
       plane.style.transform = `translate(${left + p.x - 20}px, ${p.y - 20}px) rotate(${angle}deg)`;
       const onBand = bands().some((b) => p.y >= b.offsetTop && p.y <= b.offsetTop + b.offsetHeight);
-      plane.classList.toggle("text-silver", onBand);
-      plane.classList.toggle("text-crimson-bright", !onBand);
+      plane.classList.toggle("text-white", onBand);
+      plane.classList.toggle("text-silver", !onBand);
     };
 
     const run = () => {
@@ -107,9 +133,9 @@ export function Motion({ planeEnabled }: { planeEnabled: boolean }) {
   return (
     <>
       <svg ref={trackRef} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-10 hidden">
-        <path ref={routeRef} fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 8" strokeLinecap="round" className="text-crimson-bright/50" />
+        <path ref={routeRef} fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 8" strokeLinecap="round" className="text-white/25" />
       </svg>
-      <svg ref={planeRef} aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute top-0 left-0 z-10 hidden h-10 w-10 text-crimson-bright">
+      <svg ref={planeRef} aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute top-0 left-0 z-10 hidden h-10 w-10 text-silver">
         <path fill="currentColor" d={PLANE} />
       </svg>
     </>

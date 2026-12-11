@@ -38,7 +38,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-GB" className={`${inter.variable} ${montserrat.variable}`}>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3 focus:text-black">
           Skip to content
         </a>
         <TopBar />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StarField } from "./StarField";
 import type { Card, Hero as HeroContent, Panel, Teaser } from "@/content/defaults";
 
 // Built-in photos are pre-sized WebP files (/images/name-960.webp ...); Sanity photos are resized by its CDN.
@@ -25,7 +26,7 @@ export function Hero({
     >
       {hero.videoUrl ? (
         <video
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70"
+          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-75"
           src={hero.videoUrl}
           poster={hero.imageUrl ? sized(hero.imageUrl, 1600) : undefined}
           autoPlay
@@ -36,7 +37,7 @@ export function Hero({
         />
       ) : hero.imageUrl ? (
         <img
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70"
+          className="absolute inset-0 -z-10 h-full w-full animate-drift object-cover opacity-75"
           src={sized(hero.imageUrl, 1600)}
           srcSet={srcSet(hero.imageUrl)}
           sizes="100vw"
@@ -45,10 +46,15 @@ export function Hero({
         />
       ) : null}
       {/* Keeps the white headline readable over bright parts of any photo. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/35 to-black/10" />
-      {logo ? <img src="/brand/logo-glossy.svg" alt="" width={240} height={177} className="mb-10 w-40 sm:w-60" fetchPriority="high" /> : null}
-      <h1 className="max-w-[18ch] text-[clamp(2rem,6vw,4.5rem)]">{hero.headline}</h1>
-      {hero.subline ? <p className="mt-6 max-w-[40ch] text-lg text-white/85">{hero.subline}</p> : null}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/40 to-black/10" />
+      <StarField />
+      {logo ? <img src="/brand/logo-flat-reversed.svg" alt="" width={240} height={177} className="mb-10 w-32 sm:w-44" fetchPriority="high" /> : null}
+      <h1
+        data-split
+        // Long headlines step down a size so they stay within a few lines.
+        className={hero.headline.length > 24 ? "max-w-[20ch] text-[clamp(2.25rem,6vw,5.5rem)]" : "max-w-[14ch] text-[clamp(2.75rem,9vw,8.5rem)]"}
+      >{hero.headline}</h1>
+      {hero.subline ? <p className="mt-8 max-w-[40ch] text-lg text-silver-light sm:text-xl">{hero.subline}</p> : null}
       {children}
     </section>
   );
@@ -68,17 +74,17 @@ export function Section({
   children: React.ReactNode;
   labelledBy?: string;
 }) {
-  const bg = tone === "light" ? "bg-silver-light" : tone === "band" ? "bg-crimson text-white" : "bg-white";
+  const bg = tone === "light" ? "bg-night" : tone === "band" ? "bg-crimson text-white" : "bg-black";
   return (
-    <section id={id} aria-labelledby={labelledBy} data-band={tone === "band" ? "" : undefined} className={`gutter py-24 sm:py-32 ${bg} ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} data-band={tone === "band" ? "" : undefined} className={`gutter border-t border-white/10 py-24 sm:py-36 ${bg} ${className}`}>
       <div data-reveal>{children}</div>
     </section>
   );
 }
 
-export function Headline({ id, children }: { id?: string; children: React.ReactNode }) {
+export function Headline({ id, children, size = "text-[clamp(2.25rem,6.5vw,5.75rem)]" }: { id?: string; children: React.ReactNode; size?: string }) {
   return (
-    <h2 id={id} className="max-w-[20ch] text-[clamp(1.75rem,4vw,3rem)]">
+    <h2 id={id} data-split className={`max-w-[16ch] ${size}`}>
       {children}
     </h2>
   );
@@ -89,18 +95,18 @@ export function Panels({ panels }: { panels: Panel[] }) {
   return (
     <div className="mt-16 max-w-4xl">
       {panels.map((p) => (
-        <details key={p.title} className="group border-t border-silver py-8 last:border-b">
+        <details key={p.title} className="group border-t border-white/12 py-8 transition-colors last:border-b hover:border-white/40">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-8 [&::-webkit-details-marker]:hidden">
             <div>
-              <h3 className="text-base sm:text-lg">{p.title}</h3>
-              <p className="mt-3 max-w-[60ch] text-ink">{p.summary}</p>
+              <h3 className="text-base transition-colors group-hover:text-silver sm:text-lg">{p.title}</h3>
+              <p className="mt-3 max-w-[60ch] text-muted">{p.summary}</p>
             </div>
-            <span aria-hidden="true" className="mt-1 text-2xl leading-none text-crimson transition-transform group-open:rotate-45">
+            <span aria-hidden="true" className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-white/25 text-xl leading-none text-white transition-[transform,background-color,color] group-hover:bg-white group-hover:text-black group-open:rotate-45">
               +
             </span>
           </summary>
           {p.detail.length ? (
-            <ul className="mt-6 max-w-[60ch] list-disc space-y-2 pl-5 text-ink">
+            <ul className="mt-6 max-w-[60ch] list-disc space-y-2 pl-5 text-silver-light marker:text-crimson-bright">
               {p.detail.map((d) => (
                 <li key={d}>{d}</li>
               ))}
@@ -118,9 +124,9 @@ export function CardList({ cards, numbered }: { cards: Card[]; numbered?: boolea
     <List className="mt-12 grid max-w-5xl gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {cards.map((c, i) => (
         <li key={c.title}>
-          {numbered ? <span className="label text-crimson">Step {i + 1}</span> : null}
-          <p className="mt-2 font-display text-lg font-semibold">{c.title}</p>
-          {c.text ? <p className="mt-2 text-ink">{c.text}</p> : null}
+          {numbered ? <span className="label text-muted">Step {i + 1}</span> : null}
+          <p className="mt-2 font-display text-lg font-semibold text-white">{c.title}</p>
+          {c.text ? <p className="mt-2 text-muted">{c.text}</p> : null}
         </li>
       ))}
     </List>
@@ -130,16 +136,18 @@ export function CardList({ cards, numbered }: { cards: Card[]; numbered?: boolea
 /** Home page panel: headline, one line and a link, with a photo beside it on wide screens. */
 export function TeaserBlock({ teaser, href, id }: { teaser: Teaser; href: string; id: string }) {
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
       <div>
-        <Headline id={id}>{teaser.headline}</Headline>
-        <p className="mt-5 max-w-[34ch] text-xl">{teaser.line}</p>
+        {/* Half-width column: one size down so the longest word fits beside the photo. */}
+        <Headline id={id} size="text-[clamp(2.25rem,4.4vw,4.25rem)]">{teaser.headline}</Headline>
+        <p className="mt-6 max-w-[34ch] text-xl text-muted">{teaser.line}</p>
         <Link href={href} className="text-link mt-8 inline-block">
           {teaser.linkLabel}
         </Link>
       </div>
       {teaser.imageUrl ? (
-        <img
+        <Link href={href} tabIndex={-1} aria-hidden="true" className="group block overflow-hidden">
+        <img data-parallax
           src={sized(teaser.imageUrl, 960)}
           srcSet={srcSet(teaser.imageUrl)}
           sizes="(min-width: 1024px) 45vw, 100vw"
@@ -147,8 +155,9 @@ export function TeaserBlock({ teaser, href, id }: { teaser: Teaser; href: string
           loading="lazy"
           width={1600}
           height={1067}
-          className="aspect-[3/2] h-auto w-full object-cover"
+          className="aspect-[3/2] h-auto w-full scale-110 object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
         />
+        </Link>
       ) : null}
     </div>
   );

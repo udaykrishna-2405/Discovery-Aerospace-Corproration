@@ -28,11 +28,11 @@ export function TopBar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 bg-white transition-transform duration-300 ${hidden && !open ? "-translate-y-full" : ""}`}
+      className={`fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-black/85 text-white backdrop-blur-md transition-transform duration-300 ${hidden && !open ? "-translate-y-full" : ""}`}
     >
       <div className="flex h-18 items-center gap-10 px-6 sm:px-12 lg:px-24">
         <Link href="/" className="mr-auto shrink-0" aria-label="Discovery Aerospace Corporation, home">
-          <img src="/brand/logo-flat.svg" alt="" width={74} height={55} />
+          <img src="/brand/logo-flat-reversed.svg" alt="" width={74} height={55} />
         </Link>
         <nav aria-label="Main" className="hidden gap-7 xl:flex">
           {NAV.map((n) => (
@@ -40,7 +40,7 @@ export function TopBar() {
               key={n.href}
               href={n.href}
               aria-current={pathname === n.href ? "page" : undefined}
-              className="font-display text-xs font-semibold tracking-[0.14em] whitespace-nowrap uppercase hover:text-crimson aria-[current=page]:text-crimson"
+              className="font-display text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-silver uppercase underline-offset-[10px] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-crimson-bright aria-[current=page]:decoration-2"
             >
               {n.label}
             </Link>
@@ -60,7 +60,7 @@ export function TopBar() {
         </button>
       </div>
       {open ? (
-        <nav id="mobile-nav" aria-label="Main" className="flex flex-col gap-6 border-t border-silver px-6 py-8 sm:px-12 xl:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="flex flex-col gap-6 border-t border-white/10 px-6 py-8 sm:px-12 xl:hidden">
           {[...NAV, { href: "/contact", label: "Contact" }].map((n) => (
             <Link key={n.href} href={n.href} className="label" onClick={() => setOpen(false)}>
               {n.label}

@@ -17,7 +17,7 @@ export default async function Page() {
               Contact details
             </h2>
             <p className="label">Email</p>
-            <a href={`mailto:${settings.contactEmail}`} className="mt-2 inline-block text-lg text-crimson underline underline-offset-4">
+            <a href={`mailto:${settings.contactEmail}`} className="mt-2 inline-block text-lg text-white underline decoration-crimson-bright underline-offset-4">
               {settings.contactEmail}
             </a>
             <p className="label mt-10">Registered office</p>
