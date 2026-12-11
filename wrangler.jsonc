@@ -47,8 +47,7 @@
         {
           "binding": "DB",
           "database_name": "discovery-aerospace-preview",
-          // TODO(deploy): id from `wrangler d1 create discovery-aerospace-preview`
-          "database_id": "00000000-0000-0000-0000-000000000001",
+          "database_id": "e2870d21-f477-4293-85ec-980ac01dff9d",
           "migrations_dir": "migrations"
         }
       ],
