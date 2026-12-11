@@ -17,5 +17,5 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-// Gives `next dev` the local D1/R2 bindings from wrangler.jsonc.
-initOpenNextCloudflareForDev();
+// Gives `next dev` the local D1/R2 bindings from wrangler.jsonc. Dev only, so a plain `next build` (Vercel) never starts Wrangler.
+if (process.env.NODE_ENV === "development") initOpenNextCloudflareForDev();

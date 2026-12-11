@@ -20,6 +20,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ for
   if (!def) return fail(404, "Not found.");
 
   const env = await cfEnv();
+  if (!env.DB) return fail(503, "Forms are not available on this preview. Please email info@discoveryaerospace.aero.");
   if (!sameOrigin(request, env.SITE_URL)) return fail(403, "Request refused.");
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return fail(413, "Your files are too large in total.");
 
