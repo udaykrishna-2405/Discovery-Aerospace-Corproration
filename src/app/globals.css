@@ -76,7 +76,7 @@
   @apply btn border-crimson bg-crimson text-white hover:border-crimson-dark hover:bg-crimson-dark;
 }
 @utility btn-ghost-dark {
-  @apply btn border-white/55 text-white hover:border-white hover:bg-white hover:text-black;
+  @apply btn border-white/45 bg-black/35 text-white hover:border-white hover:bg-white hover:text-black;
 }
 @utility btn-ghost-light {
   @apply btn-ghost-dark;

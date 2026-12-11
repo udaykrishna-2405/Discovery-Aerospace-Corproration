@@ -46,8 +46,6 @@ export function Hero({
       ) : null}
       {/* Keeps the white headline readable over bright parts of any photo. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/40 to-black/10" />
-      {/* Carries the header's deep crimson down into the photo so the two blend. */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-72 bg-linear-to-b from-crimson-dark/80 via-crimson-dark/25 to-transparent" />
       <StarField />
       <h1
         data-split
@@ -136,33 +134,36 @@ export function CardList({ cards, numbered }: { cards: Card[]; numbered?: boolea
   );
 }
 
-/** Home page panel: headline, one line and a link, with a photo beside it on wide screens. */
-export function TeaserBlock({ teaser, href, id }: { teaser: Teaser; href: string; id: string }) {
+/**
+ * Home page panel: the whole photo, edge to edge and never cropped, with the text over its lower left
+ * on wide screens (dark only behind the text) and below it on phones.
+ */
+export function TeaserBlock({ teaser, href, id, rocket }: { teaser: Teaser; href: string; id: string; rocket?: boolean }) {
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] lg:gap-16">
-      <div>
-        {/* Half-width column: one size down so the longest word fits beside the photo. */}
+    <section aria-labelledby={id} data-vehicle={rocket ? "rocket" : undefined} className="relative isolate bg-black">
+      {teaser.imageUrl ? (
+        <>
+          <img
+            src={sized(teaser.imageUrl, 1600)}
+            srcSet={srcSet(teaser.imageUrl)}
+            sizes="100vw"
+            alt={teaser.imageAlt ?? ""}
+            loading="lazy"
+            width={1600}
+            height={900}
+            className="block h-auto w-full"
+          />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-black/90 via-black/50 to-transparent max-md:hidden" />
+        </>
+      ) : null}
+      <div className="gutter py-12 md:absolute md:inset-x-0 md:bottom-0 md:pb-20">
         <Headline id={id} size="text-[clamp(1.75rem,3.2vw,3rem)]">{teaser.headline}</Headline>
-        <p className="mt-6 max-w-[34ch] text-xl text-muted">{teaser.line}</p>
-        <Link href={href} className="text-link mt-8 inline-block">
+        <p className="mt-4 max-w-[38ch] text-lg text-silver-light">{teaser.line}</p>
+        <Link href={href} className="btn-ghost-dark mt-8">
           {teaser.linkLabel}
         </Link>
       </div>
-      {teaser.imageUrl ? (
-        <Link href={href} tabIndex={-1} aria-hidden="true" className="group block overflow-hidden">
-        <img data-parallax
-          src={sized(teaser.imageUrl, 960)}
-          srcSet={srcSet(teaser.imageUrl)}
-          sizes="(min-width: 1024px) 60vw, 100vw"
-          alt={teaser.imageAlt ?? ""}
-          loading="lazy"
-          width={1600}
-          height={1067}
-          className="aspect-[4/3] h-auto w-full scale-110 object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
-        />
-        </Link>
-      ) : null}
-    </div>
+    </section>
   );
 }
 

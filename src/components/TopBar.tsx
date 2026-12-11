@@ -31,6 +31,7 @@ function openPanelFromHash() {
 
 export function TopBar({ services }: { services: ServiceGroup[] }) {
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<Menu>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -40,6 +41,7 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
     let lastY = window.scrollY;
     const onScroll = () => {
       setHidden(window.scrollY > lastY && window.scrollY > 80);
+      setScrolled(window.scrollY > 40);
       lastY = window.scrollY;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -98,16 +100,15 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 bg-linear-to-b from-crimson-bright via-crimson to-crimson-dark text-white transition-transform duration-300 ${hidden && !open && !menu ? "-translate-y-full" : ""}`}
+      // Clear over the banner photo; a dark glass bar once the page scrolls or a menu is open.
+      className={`fixed inset-x-0 top-0 z-40 text-white transition-[transform,background-color] duration-300 ${scrolled || open || menu ? "bg-black/80 backdrop-blur-md" : ""} ${hidden && !open && !menu ? "-translate-y-full" : ""}`}
     >
-      {/* Soft fade under the bar instead of a hard edge, so the crimson melts into the page. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full h-10 bg-linear-to-b from-crimson-dark/70 to-transparent" />
-      <div className="flex h-20 items-center gap-10 px-6 sm:px-12 lg:px-24">
-        <Link href="/" className="mr-auto shrink-0 focus-visible:outline-1 focus-visible:outline-white/60" aria-label="Discovery Aerospace Corporation, home">
-          {/* Brand rule: the website uses the logo on its crimson background, so it sits straight on the crimson bar. */}
-          <img src="/brand/logo-flat-reversed.svg" alt="" width={92} height={68} />
+      <div className="flex h-18 items-center gap-12 px-6 sm:px-12 lg:px-24">
+        {/* Brand rule: the website shows the logo on its own crimson ground, here as a tab hanging from the top edge. */}
+        <Link href="/" className="shrink-0 self-start bg-crimson px-3.5 pt-4 pb-3 focus-visible:outline-1 focus-visible:outline-white/60" aria-label="Discovery Aerospace Corporation, home">
+          <img src="/brand/logo-flat-reversed.svg" alt="" width={68} height={50} />
         </Link>
-        <nav ref={navRef} aria-label="Main" className="hidden items-center gap-9 lg:flex">
+        <nav ref={navRef} aria-label="Main" className="mr-auto hidden items-center gap-8 lg:flex">
           <div className="relative">
             {menuButton("services", "Services")}
             {menu === "services" ? (
@@ -138,7 +139,7 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
           <div className="relative">
             {menuButton("connect", "Connect")}
             {menu === "connect" ? (
-              <div id="connect-menu" className={`${PANEL} right-0 grid w-[46rem] grid-cols-3 divide-x divide-white/10 py-8`}>
+              <div id="connect-menu" className={`${PANEL} -left-8 grid w-[46rem] grid-cols-3 divide-x divide-white/10 py-8`}>
                 {CONNECT.map((c) => (
                   <Link key={c.label} href={c.href} onClick={pick} className="group px-8 transition-colors hover:bg-white/[0.03]">
                     <span className="label block text-white">{c.label}</span>
@@ -151,7 +152,7 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
         </nav>
         <button
           type="button"
-          className="label lg:hidden"
+          className="label ml-auto lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((o) => !o)}
