@@ -8,7 +8,7 @@ export default async function Home() {
   const home = await getContent("homePage");
   return (
     <>
-      <Hero hero={home.hero} logo>
+      <Hero hero={home.hero}>
         <div className="mt-10 flex flex-wrap gap-4">
           <Link href="/commercial-aviation" className="btn-ghost-dark">
             Commercial Aviation

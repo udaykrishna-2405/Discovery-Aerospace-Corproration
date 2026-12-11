@@ -14,7 +14,7 @@ const NAV = [
 
 export type ServiceGroup = { label: string; href: string; items: string[] };
 
-const NAV_LINK = "font-display text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-silver uppercase transition-colors hover:text-white";
+const NAV_LINK = "font-display text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-silver-light uppercase transition-colors hover:text-white";
 
 /** Opens the capability panel named in the URL hash (e.g. /space-systems#product-and-mission-assurance). */
 function openPanelFromHash() {
@@ -78,11 +78,12 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-black/85 text-white backdrop-blur-md transition-transform duration-300 ${hidden && !open && !menu ? "-translate-y-full" : ""}`}
+      className={`fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-crimson text-white transition-transform duration-300 ${hidden && !open && !menu ? "-translate-y-full" : ""}`}
     >
-      <div className="flex h-18 items-center gap-10 px-6 sm:px-12 lg:px-24">
-        <Link href="/" className="mr-auto shrink-0 bg-white px-2.5 py-1.5" aria-label="Discovery Aerospace Corporation, home">
-          <img src="/brand/logo-glossy.svg" alt="" width={66} height={49} />
+      <div className="flex h-20 items-center gap-10 px-6 sm:px-12 lg:px-24">
+        <Link href="/" className="mr-auto shrink-0" aria-label="Discovery Aerospace Corporation, home">
+          {/* Brand rule: the website uses the logo on its crimson background, so it sits straight on the crimson bar. */}
+          <img src="/brand/logo-flat-reversed.svg" alt="" width={92} height={68} />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
           <div ref={menuRef} className="relative">
@@ -112,13 +113,13 @@ export function TopBar({ services }: { services: ServiceGroup[] }) {
               key={n.href}
               href={n.href}
               aria-current={pathname === n.href ? "page" : undefined}
-              className={`${NAV_LINK} underline-offset-[10px] aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-crimson-bright aria-[current=page]:decoration-2`}
+              className={`${NAV_LINK} underline-offset-[10px] aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-white aria-[current=page]:decoration-2`}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <Link href="/contact" className="btn-solid px-5 py-3.5 max-sm:hidden">
+        <Link href="/contact" className="btn border-white bg-white px-5 py-3.5 text-crimson hover:bg-transparent hover:text-white max-sm:hidden">
           Contact
         </Link>
         <button

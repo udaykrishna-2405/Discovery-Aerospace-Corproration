@@ -12,12 +12,10 @@ const srcSet = (url: string) => WIDTHS.map((w) => `${sized(url, w)} ${w}w`).join
 export function Hero({
   hero,
   children,
-  logo,
   short,
 }: {
   hero: HeroContent;
   children?: React.ReactNode;
-  logo?: boolean;
   short?: boolean;
 }) {
   return (
@@ -49,12 +47,6 @@ export function Hero({
       {/* Keeps the white headline readable over bright parts of any photo. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/40 to-black/10" />
       <StarField />
-      {/* Brand rule: the website always shows the crimson logo, on white (the white logo is for documents). */}
-      {logo ? (
-        <span className="mb-10 inline-block self-start bg-white px-5 py-4 sm:px-6 sm:py-5">
-          <img src="/brand/logo-glossy.svg" alt="" width={240} height={177} className="w-28 sm:w-40" fetchPriority="high" />
-        </span>
-      ) : null}
       <h1
         data-split
         // Long headlines step down a size so they stay within a few lines.

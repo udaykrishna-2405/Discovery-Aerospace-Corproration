@@ -8,8 +8,10 @@
   --color-silver-light: #f2f1f5;
   --color-ink: #1e1e22;
   --color-available: #2ecc71;
-  /* Night theme: black pages, one raised step, silver text. */
-  --color-night: #0c0c10;
+  /* Night theme, warmed toward the brand crimson so the crimson header and logo blend in.
+     "black" on this site is a deep wine black. */
+  --color-black: #120609;
+  --color-night: #1d090e;
   --color-muted: #a6a9b2; /* secondary text, 8:1 on black */
   --color-alert: #ff8a95; /* errors and required marks, readable on black */
   --animate-drift: drift 24s ease-out both;

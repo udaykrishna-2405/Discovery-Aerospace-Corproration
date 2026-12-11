@@ -6,10 +6,8 @@ export const LEGAL_LINE =
 
 export function Footer() {
   return (
-    <footer className="gutter flex flex-wrap items-center gap-x-10 gap-y-6 border-t border-white/10 bg-black py-12 text-sm text-muted">
-      <span className="bg-white px-3 py-2">
-        <img src="/brand/logo-glossy.svg" alt="Discovery Aerospace Corporation" width={81} height={60} />
-      </span>
+    <footer className="gutter flex flex-wrap items-center gap-x-10 gap-y-6 border-t border-white/15 bg-crimson py-12 text-sm text-white">
+      <img src="/brand/logo-flat-reversed.svg" alt="Discovery Aerospace Corporation" width={81} height={60} />
       <p className="mr-auto max-w-[60ch]">{LEGAL_LINE}</p>
       <nav aria-label="Legal" className="flex gap-8">
         <Link href="/contact" className="underline underline-offset-4">
