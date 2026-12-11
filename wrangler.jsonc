@@ -1,0 +1,60 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "discovery-aerospace",
+  // worker.ts wraps the OpenNext worker to add security headers and CSP nonces.
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Weekly D1 backup to R2 (backups/ prefix): Mondays 03:00 UTC.
+  "triggers": { "crons": ["0 3 * * 1"] },
+  "vars": {
+    "SITE_URL": "https://discoveryaerospace.aero",
+    "NOTIFY_EMAIL": "info@discoveryaerospace.aero",
+    "MAIL_FROM": "Discovery Aerospace <no-reply@discoveryaerospace.aero>",
+    // Public values, safe to commit. Replace with the real ones (docs/DEPLOY.md).
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "CF_ANALYTICS_TOKEN": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "discovery-aerospace",
+      // TODO(deploy): paste the id printed by `wrangler d1 create` (docs/DEPLOY.md)
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "UPLOADS", "bucket_name": "discovery-aerospace-uploads", "jurisdiction": "eu" }
+  ],
+  // Preview/staging: its own Worker, database and bucket, so tests never touch real data or
+  // email info@. Turnstile test keys always pass. Deployed for pull requests (docs/DEPLOY.md).
+  "env": {
+    "preview": {
+      "name": "discovery-aerospace-preview",
+      "triggers": { "crons": [] },
+      "vars": {
+        "SITE_URL": "https://discovery-aerospace-preview.workers.dev",
+        "NOTIFY_EMAIL": "TODO(deploy)-preview-inbox@example.com",
+        "MAIL_FROM": "Discovery Aerospace Preview <no-reply@discoveryaerospace.aero>",
+        "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+        "CF_ANALYTICS_TOKEN": "",
+        "RATE_LIMIT_MAX": "100"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "discovery-aerospace-preview",
+          // TODO(deploy): id from `wrangler d1 create discovery-aerospace-preview`
+          "database_id": "00000000-0000-0000-0000-000000000001",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        { "binding": "UPLOADS", "bucket_name": "discovery-aerospace-uploads-preview", "jurisdiction": "eu" }
+      ]
+    }
+  }
+}

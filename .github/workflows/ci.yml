@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Dependency audit (fails on high or critical)
+        run: npm audit --audit-level=high
+      - run: npx tsc --noEmit
+      - run: npx eslint
+      - run: npx vitest run
+
+      # Local Cloudflare build with test-only settings (Turnstile test keys, high rate limit).
+      - name: Build for Cloudflare
+        run: |
+          cp .dev.vars.example .dev.vars
+          sed -i "s/^RATE_LIMIT_SALT=.*/RATE_LIMIT_SALT=ci-$(openssl rand -hex 16)/" .dev.vars
+          npx opennextjs-cloudflare build
+          npx wrangler d1 migrations apply DB --local
+      - run: npx playwright install --with-deps chromium
+      - name: End-to-end and accessibility tests (Playwright + axe)
+        run: npx playwright test --trace off
+      - name: Lighthouse (all pages, every category >= 0.9)
+        run: npx lhci autorun
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

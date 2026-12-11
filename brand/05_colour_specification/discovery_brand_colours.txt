@@ -1,0 +1,27 @@
+DISCOVERY AEROSPACE CORPORATION - BRAND COLOUR SPECIFICATION
+
+DEEP CRIMSON (taken from the approved glossy crimson-on-white logo)
+  HEX     : #7A0E1E
+  RGB     : 122 / 14 / 30
+  CMYK    : 0 / 100 / 61 / 43   (print build, the commonly published process build for PANTONE 202 C)
+  Pantone : nearest is PANTONE 202 C (coated); published screen value #862633 is slightly lighter and duller.
+            There is no standard Pantone swatch identical to #7A0E1E.
+
+WHITE
+  HEX     : #FFFFFF
+  RGB     : 255 / 255 / 255
+  CMYK    : 0 / 0 / 0 / 0   (paper white, no ink)
+
+CSS
+  :root { --discovery-crimson: #7A0E1E; --discovery-white: #FFFFFF; }
+
+GLOSSY LOGO TONES (shadow to highlight)
+  #4C121A #5B0917 #5F0B1A #7E0E1F #8F1123 #A8172B #B61C31 #D53447 #F0495C
+SILVER-WHITE TONES (reversed glossy logo)
+  #C5CCD6 #D0D6DE #DCDFE6 #E9EAEF #F2F1F5 #F9F8FA #FDFDFD
+
+NOTES
+  - SVG and PNG files use #7A0E1E. Flat EPS / AI files are built in CMYK 0/100/61/43.
+  - CMYK on screen depends on the colour profile, so it can look slightly different from #7A0E1E; always approve a printed proof.
+  - CMYK builds for PANTONE 202 C vary a little between published sources (for example 9/100/64/48). Confirm with your printer.
+  - For uncoated paper ask the printer to match PANTONE 202 U.

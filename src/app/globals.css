@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson: #7a0e1e;
+  --color-crimson-dark: #5b0917;
+  --color-crimson-bright: #a8172b;
+  --color-silver: #dcdfe6;
+  --color-silver-light: #f2f1f5;
+  --color-ink: #1e1e22;
+  --color-available: #2ecc71;
+  /* Body grey for small print on white: 7.5:1 on #fff */
+  --color-muted: #4a4a52;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-crimson-bright);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold uppercase;
+    letter-spacing: 0.14em;
+    line-height: 1.1;
+  }
+  @media (max-width: 640px) {
+    h1,
+    h2 {
+      letter-spacing: 0.08em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Reusable classes (Tailwind v4 utilities, so they can be combined with @apply). */
+@utility gutter {
+  @apply px-6 sm:px-12 lg:pr-36 lg:pl-24;
+}
+@utility label {
+  @apply font-display text-[0.8125rem] font-semibold tracking-[0.16em] uppercase;
+}
+@utility btn {
+  @apply label inline-block border-2 border-current px-7 py-4 no-underline transition-colors;
+}
+@utility btn-solid {
+  @apply btn border-crimson bg-crimson text-white hover:border-crimson-dark hover:bg-crimson-dark;
+}
+@utility btn-ghost-dark {
+  @apply btn text-white hover:bg-white hover:text-black;
+}
+@utility btn-ghost-light {
+  @apply btn text-crimson hover:bg-crimson hover:text-white;
+}
+@utility text-link {
+  @apply label text-crimson underline underline-offset-[6px] hover:text-crimson-dark;
+}
+@utility field {
+  @apply mt-2 block w-full border border-ink/40 bg-white px-4 py-3 text-base text-ink focus:border-crimson-bright;
+}
