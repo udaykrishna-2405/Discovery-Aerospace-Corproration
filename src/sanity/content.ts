@@ -10,6 +10,8 @@ const client = projectId ? createClient({ projectId, dataset, apiVersion, useCdn
 const QUERY = `*[_id == $id][0]{
   ...,
   hero{..., "imageUrl": image.asset->url, "videoUrl": video.asset->url},
+  missions[]{..., "imageUrl": image.asset->url},
+  suppliersTeaser{..., "imageUrl": image.asset->url},
   "termsPdfUrl": termsPdf.asset->url,
   "qualityPdfUrl": qualityPdf.asset->url
 }`;
@@ -34,7 +36,10 @@ export function merge<T>(base: T, doc: Record<string, unknown>): T {
     if (k.startsWith("_") || v === null || v === undefined || v === "") continue;
     if (Array.isArray(v) && v.length === 0) continue;
     const b = out[k];
-    out[k] = isPlainObject(v) && isPlainObject(b) ? merge(b, v) : v;
+    if (isPlainObject(v) && isPlainObject(b)) out[k] = merge(b, v);
+    // Lists of objects merge item by item, so an item with no photo keeps the built-in one.
+    else if (Array.isArray(v) && Array.isArray(b)) out[k] = v.map((x, i) => (isPlainObject(x) && isPlainObject(b[i]) ? merge(b[i], x) : x));
+    else out[k] = v;
   }
   return out as T;
 }

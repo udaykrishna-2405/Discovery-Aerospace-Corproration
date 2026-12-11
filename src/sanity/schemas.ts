@@ -42,6 +42,8 @@ const teaser = defineType({
     defineField({ name: "headline", type: "string", validation: (r) => r.required() }),
     defineField({ name: "line", title: "One line", type: "string" }),
     defineField({ name: "linkLabel", title: "Link text", type: "string" }),
+    defineField({ name: "image", title: "Photo (optional)", type: "image" }),
+    defineField({ name: "imageAlt", title: "Photo description (for screen readers)", type: "string" }),
   ],
 });
 

@@ -1,5 +1,10 @@
 import Link from "next/link";
-import type { Card, Hero as HeroContent, Panel } from "@/content/defaults";
+import type { Card, Hero as HeroContent, Panel, Teaser } from "@/content/defaults";
+
+// Built-in photos are pre-sized WebP files (/images/name-960.webp ...); Sanity photos are resized by its CDN.
+const WIDTHS = [960, 1600, 2400];
+const sized = (url: string, w: number) => (url.startsWith("/") ? `${url}-${w}.webp` : `${url}?w=${w}&auto=format`);
+const srcSet = (url: string) => WIDTHS.map((w) => `${sized(url, w)} ${w}w`).join(", ");
 
 /** Full-bleed dark banner: photo or muted video from Sanity, black until one is uploaded. */
 export function Hero({
@@ -22,7 +27,7 @@ export function Hero({
         <video
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70"
           src={hero.videoUrl}
-          poster={hero.imageUrl ? `${hero.imageUrl}?w=1920&auto=format` : undefined}
+          poster={hero.imageUrl ? sized(hero.imageUrl, 1600) : undefined}
           autoPlay
           muted
           loop
@@ -32,13 +37,15 @@ export function Hero({
       ) : hero.imageUrl ? (
         <img
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70"
-          src={`${hero.imageUrl}?w=1920&auto=format`}
-          srcSet={[800, 1280, 1920, 2560].map((w) => `${hero.imageUrl}?w=${w}&auto=format ${w}w`).join(", ")}
+          src={sized(hero.imageUrl, 1600)}
+          srcSet={srcSet(hero.imageUrl)}
           sizes="100vw"
           alt={hero.imageAlt ?? ""}
           fetchPriority="high"
         />
       ) : null}
+      {/* Keeps the white headline readable over bright parts of any photo. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/35 to-black/10" />
       {logo ? <img src="/brand/logo-glossy.svg" alt="" width={240} height={177} className="mb-10 w-40 sm:w-60" fetchPriority="high" /> : null}
       <h1 className="max-w-[18ch] text-[clamp(2rem,6vw,4.5rem)]">{hero.headline}</h1>
       {hero.subline ? <p className="mt-6 max-w-[40ch] text-lg text-white/85">{hero.subline}</p> : null}
@@ -117,6 +124,33 @@ export function CardList({ cards, numbered }: { cards: Card[]; numbered?: boolea
         </li>
       ))}
     </List>
+  );
+}
+
+/** Home page panel: headline, one line and a link, with a photo beside it on wide screens. */
+export function TeaserBlock({ teaser, href, id }: { teaser: Teaser; href: string; id: string }) {
+  return (
+    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <Headline id={id}>{teaser.headline}</Headline>
+        <p className="mt-5 max-w-[34ch] text-xl">{teaser.line}</p>
+        <Link href={href} className="text-link mt-8 inline-block">
+          {teaser.linkLabel}
+        </Link>
+      </div>
+      {teaser.imageUrl ? (
+        <img
+          src={sized(teaser.imageUrl, 960)}
+          srcSet={srcSet(teaser.imageUrl)}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          alt={teaser.imageAlt ?? ""}
+          loading="lazy"
+          width={1600}
+          height={1067}
+          className="aspect-[3/2] h-auto w-full object-cover"
+        />
+      ) : null}
+    </div>
   );
 }
 

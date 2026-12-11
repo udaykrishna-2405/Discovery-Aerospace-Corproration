@@ -5,13 +5,13 @@
 export type Hero = {
   headline: string;
   subline?: string;
-  imageUrl?: string; // from Sanity
+  imageUrl?: string; // Sanity CDN URL, or a built-in photo base path like /images/name (see public/images)
   imageAlt?: string;
   videoUrl?: string; // muted, looping, from Sanity
 };
 export type Panel = { title: string; summary: string; detail: string[] };
 export type Card = { title: string; text?: string };
-export type Teaser = { headline: string; line: string; linkLabel: string };
+export type Teaser = { headline: string; line: string; linkLabel: string; imageUrl?: string; imageAlt?: string };
 
 export const MISSION = {
   company:
@@ -33,22 +33,24 @@ export const defaults = {
   },
 
   homePage: {
-    hero: { headline: "Exploring new frontiers", imageAlt: "" } as Hero,
+    hero: { headline: "Exploring new frontiers", imageUrl: "/images/earth-sunrise", imageAlt: "Sunrise over the curve of the Earth, seen from orbit" } as Hero,
     missions: [
-      { headline: "Commercial aviation", line: "Asset management and supply chain across the entire aircraft lifecycle.", linkLabel: "Explore aviation" },
-      { headline: "Space systems", line: "Systems engineering and program governance from ConOps to end-of-life.", linkLabel: "Explore space systems" },
-      { headline: "Global specialist network", line: "A global network of aviation and space specialists.", linkLabel: "Join the panel" },
+      { headline: "Commercial aviation", line: "Asset management and supply chain across the entire aircraft lifecycle.", linkLabel: "Explore aviation", imageUrl: "/images/hangar-nose", imageAlt: "A wide-body airliner nose-on inside a maintenance hangar" },
+      { headline: "Space systems", line: "Systems engineering and program governance from ConOps to end-of-life.", linkLabel: "Explore space systems", imageUrl: "/images/satellite", imageAlt: "An Earth-observation satellite in orbit" },
+      { headline: "Global specialist network", line: "A global network of aviation and space specialists.", linkLabel: "Join the panel", imageUrl: "/images/night-coast", imageAlt: "Coastal cities lit up at night, seen from orbit" },
     ] as Teaser[],
     suppliersTeaser: {
       headline: "Supply with Discovery",
       line: "Certified parts and materials for aviation and space programs.",
       linkLabel: "Become a supplier",
+      imageUrl: "/images/hangar-side",
+      imageAlt: "An airliner parked in a large maintenance hangar",
     } as Teaser,
     contactBand: { headline: "Start a project", line: "info@discoveryaerospace.aero", linkLabel: "Contact us" } as Teaser,
   },
 
   aviationPage: {
-    hero: { headline: "Commercial aviation", imageAlt: "" } as Hero,
+    hero: { headline: "Commercial aviation", imageUrl: "/images/hangar-nose", imageAlt: "A wide-body airliner nose-on inside a maintenance hangar" } as Hero,
     mission: MISSION.aviation,
     capabilities: [
       {
@@ -87,7 +89,7 @@ export const defaults = {
   },
 
   spacePage: {
-    hero: { headline: "Space systems", imageAlt: "" } as Hero,
+    hero: { headline: "Space systems", imageUrl: "/images/cubesats", imageAlt: "Small satellites deploying into orbit above the Earth" } as Hero,
     mission: MISSION.space,
     capabilities: [
       {
@@ -121,14 +123,14 @@ export const defaults = {
   },
 
   consultPage: {
-    hero: { headline: "Join our global aviation & space specialist panel", imageAlt: "" } as Hero,
+    hero: { headline: "Join our global aviation & space specialist panel", imageUrl: "/images/city-lights", imageAlt: "City lights across a continent at night, seen from orbit" } as Hero,
     intro: "Register your experience and approvals. We contact panel members when a project matches.",
     globePlaceholder: "A live map of available specialists is coming soon.",
     formHeadline: "Register as a specialist",
   },
 
   suppliersPage: {
-    hero: { headline: "Supply with Discovery", subline: "Join the network that sources parts for aviation and space programs.", imageAlt: "" } as Hero,
+    hero: { headline: "Supply with Discovery", subline: "Join the network that sources parts for aviation and space programs.", imageUrl: "/images/hangar-side", imageAlt: "An airliner parked in a large maintenance hangar" } as Hero,
     sourceHeadline: "What we source",
     sourceCards: [
       { title: "Aircraft components & rotables" },
@@ -159,7 +161,7 @@ export const defaults = {
   },
 
   contactPage: {
-    hero: { headline: "Contact", imageAlt: "" } as Hero,
+    hero: { headline: "Contact", imageUrl: "/images/pad-sunset", imageAlt: "A launch pad silhouetted at sunset" } as Hero,
     intro: "Write to us or use the form. We reply from info@discoveryaerospace.aero.",
   },
 
