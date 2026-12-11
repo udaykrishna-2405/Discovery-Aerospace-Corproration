@@ -6,6 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Rocket and its exhaust, drawn on the same 24×24 grid as the plane so one can turn into the other.
+const ROCKET = "M12 1c2.3 2 3.4 5 3.4 8.6v5.2l2.3 2.5V20l-3.5-1.7H9.8L6.3 20v-2.7l2.3-2.5V9.6C8.6 6 9.7 3 12 1zm0 6.2a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8z";
+const FLAME = "M10.2 19.2h3.6L12 23.6z";
 const PLANE = "M12 1.5c.8 0 1.3 1 1.3 2.2v5.6l8.2 4.9v2l-8.2-2.5v4.6l2.4 1.8v1.6L12 20.8l-3.7.9v-1.6l2.4-1.8v-4.6l-8.2 2.5v-2l8.2-4.9V3.7c0-1.2.5-2.2 1.3-2.2z";
 
 /**
@@ -107,6 +110,9 @@ export function Motion({ planeEnabled }: { planeEnabled: boolean }) {
       const onBand = bands().some((b) => p.y >= b.offsetTop && p.y <= b.offsetTop + b.offsetHeight);
       plane.classList.toggle("text-white", onBand);
       plane.classList.toggle("text-silver", !onBand);
+      // Space is flown by rocket: the whole Space Systems page, and on Home everything from the space panel down.
+      const space = document.querySelector<HTMLElement>("[data-vehicle=rocket]");
+      plane.dataset.vehicle = pathname === "/space-systems" || (space && p.y >= space.offsetTop) ? "rocket" : "plane";
     };
 
     const run = () => {
@@ -135,8 +141,13 @@ export function Motion({ planeEnabled }: { planeEnabled: boolean }) {
       <svg ref={trackRef} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-10 hidden">
         <path ref={routeRef} fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 8" strokeLinecap="round" className="text-white/25" />
       </svg>
-      <svg ref={planeRef} aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute top-0 left-0 z-10 hidden h-10 w-10 text-silver">
-        <path fill="currentColor" d={PLANE} />
+      <svg ref={planeRef} aria-hidden="true" viewBox="0 0 24 24" data-vehicle="plane" className="group pointer-events-none absolute top-0 left-0 z-10 hidden h-10 w-10 text-silver">
+        {/* The two shapes cross-fade and scale through each other when the vehicle changes. */}
+        <path fill="currentColor" d={PLANE} className="origin-center transition-[opacity,scale] duration-700 [transform-box:fill-box] group-data-[vehicle=rocket]:scale-50 group-data-[vehicle=rocket]:opacity-0" />
+        <g className="origin-center scale-50 opacity-0 transition-[opacity,scale] duration-700 [transform-box:fill-box] group-data-[vehicle=rocket]:scale-100 group-data-[vehicle=rocket]:opacity-100">
+          <path fill="currentColor" fillRule="evenodd" d={ROCKET} />
+          <path d={FLAME} className="animate-pulse fill-crimson-bright" />
+        </g>
       </svg>
     </>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StarField } from "./StarField";
+import { slug } from "@/lib/slug";
 import type { Card, Hero as HeroContent, Panel, Teaser } from "@/content/defaults";
 
 // Built-in photos are pre-sized WebP files (/images/name-960.webp ...); Sanity photos are resized by its CDN.
@@ -48,11 +49,16 @@ export function Hero({
       {/* Keeps the white headline readable over bright parts of any photo. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/40 to-black/10" />
       <StarField />
-      {logo ? <img src="/brand/logo-flat-reversed.svg" alt="" width={240} height={177} className="mb-10 w-32 sm:w-44" fetchPriority="high" /> : null}
+      {/* Brand rule: the website always shows the crimson logo, on white (the white logo is for documents). */}
+      {logo ? (
+        <span className="mb-10 inline-block self-start bg-white px-5 py-4 sm:px-6 sm:py-5">
+          <img src="/brand/logo-glossy.svg" alt="" width={240} height={177} className="w-28 sm:w-40" fetchPriority="high" />
+        </span>
+      ) : null}
       <h1
         data-split
         // Long headlines step down a size so they stay within a few lines.
-        className={hero.headline.length > 24 ? "max-w-[20ch] text-[clamp(2.25rem,6vw,5.5rem)]" : "max-w-[14ch] text-[clamp(2.75rem,9vw,8.5rem)]"}
+        className={hero.headline.length > 24 ? "max-w-[22ch] text-[clamp(2rem,4.8vw,4.25rem)]" : "max-w-[14ch] text-[clamp(2.5rem,7vw,6.25rem)]"}
       >{hero.headline}</h1>
       {hero.subline ? <p className="mt-8 max-w-[40ch] text-lg text-silver-light sm:text-xl">{hero.subline}</p> : null}
       {children}
@@ -67,8 +73,10 @@ export function Section({
   className = "",
   children,
   labelledBy,
+  rocket,
 }: {
   id?: string;
+  rocket?: boolean; // the flight-path plane becomes a rocket from here down (space content)
   tone?: "white" | "light" | "band";
   className?: string;
   children: React.ReactNode;
@@ -76,13 +84,13 @@ export function Section({
 }) {
   const bg = tone === "light" ? "bg-night" : tone === "band" ? "bg-crimson text-white" : "bg-black";
   return (
-    <section id={id} aria-labelledby={labelledBy} data-band={tone === "band" ? "" : undefined} className={`gutter border-t border-white/10 py-24 sm:py-36 ${bg} ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} data-band={tone === "band" ? "" : undefined} data-vehicle={rocket ? "rocket" : undefined} className={`gutter border-t border-white/10 py-24 sm:py-36 ${bg} ${className}`}>
       <div data-reveal>{children}</div>
     </section>
   );
 }
 
-export function Headline({ id, children, size = "text-[clamp(2.25rem,6.5vw,5.75rem)]" }: { id?: string; children: React.ReactNode; size?: string }) {
+export function Headline({ id, children, size = "text-[clamp(2rem,4.8vw,4.25rem)]" }: { id?: string; children: React.ReactNode; size?: string }) {
   return (
     <h2 id={id} data-split className={`max-w-[16ch] ${size}`}>
       {children}
@@ -95,7 +103,7 @@ export function Panels({ panels }: { panels: Panel[] }) {
   return (
     <div className="mt-16 max-w-4xl">
       {panels.map((p) => (
-        <details key={p.title} className="group border-t border-white/12 py-8 transition-colors last:border-b hover:border-white/40">
+        <details key={p.title} id={slug(p.title)} className="group scroll-mt-28 border-t border-white/12 py-8 transition-colors last:border-b hover:border-white/40">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-8 [&::-webkit-details-marker]:hidden">
             <div>
               <h3 className="text-base transition-colors group-hover:text-silver sm:text-lg">{p.title}</h3>
@@ -139,7 +147,7 @@ export function TeaserBlock({ teaser, href, id }: { teaser: Teaser; href: string
     <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         {/* Half-width column: one size down so the longest word fits beside the photo. */}
-        <Headline id={id} size="text-[clamp(2.25rem,4.4vw,4.25rem)]">{teaser.headline}</Headline>
+        <Headline id={id} size="text-[clamp(1.875rem,3.6vw,3.5rem)]">{teaser.headline}</Headline>
         <p className="mt-6 max-w-[34ch] text-xl text-muted">{teaser.line}</p>
         <Link href={href} className="text-link mt-8 inline-block">
           {teaser.linkLabel}

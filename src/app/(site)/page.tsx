@@ -20,7 +20,7 @@ export default async function Home() {
       </Hero>
 
       {home.missions.map((m, i) => (
-        <Section key={m.headline} tone={i % 2 ? "light" : "white"} className="flex min-h-[70svh] flex-col justify-center" labelledBy={`mission-${i}`}>
+        <Section key={m.headline} rocket={i === 1} tone={i % 2 ? "light" : "white"} className="flex min-h-[70svh] flex-col justify-center" labelledBy={`mission-${i}`}>
           <TeaserBlock teaser={m} href={MISSION_LINKS[i] ?? "/"} id={`mission-${i}`} />
         </Section>
       ))}

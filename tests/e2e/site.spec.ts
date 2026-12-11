@@ -99,3 +99,15 @@ test.describe("forms", () => {
     expect(res.status()).toBe(403);
   });
 });
+
+test("the Services menu opens the chosen capability panel", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Services" }).click();
+  await page.getByRole("link", { name: "Product & Mission Assurance" }).click();
+  await expect(page).toHaveURL(/\/space-systems#product-and-mission-assurance$/);
+  await expect(page.locator("details#product-and-mission-assurance")).toHaveAttribute("open", "");
+  await page.getByRole("button", { name: "Services" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#services-menu")).toHaveCount(0);
+});
